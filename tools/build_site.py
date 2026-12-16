@@ -12,13 +12,17 @@ SITE = "https://www.zippyscale.com/"
 MARK = ('<svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 40V4h8v28h28v8H4z"/>'
         '<path d="M24 4h16v16h-8V12H24V4z"/><path d="M20 20l8-8h4v4l-8 8h-4v-4z"/></svg>')
 
-LINKS = {"websites": "website builds", "landing-pages": "landing pages", "ad-creatives": "ad creatives", "paid-ads": "how we run ads", "social-media": "social media"}
+LINKS = {"aeo": "AEO ranking", "websites": "websites and branding", "landing-pages": "landing pages", "ad-creatives": "ad creatives",
+         "google-ads": "Google ads", "facebook-ads": "Facebook ads", "ai-automations": "AI automations", "social-media": "social media"}
 
 SERVICES = [
-    ("websites", "Websites", "Sites that help people decide."),
+    ("aeo", "AEO ranking", "Get named when people ask AI who to hire."),
+    ("websites", "Websites and branding", "A brand and site that help people decide."),
     ("landing-pages", "Landing pages", "One page that finishes what the ad started."),
-    ("ad-creatives", "Ad creatives", "Ads built around one real idea each."),
-    ("paid-ads", "Paid ads", "Meta and Google, run and read every week."),
+    ("ad-creatives", "Creatives for ads", "Ads built around one real idea each."),
+    ("google-ads", "Google ads", "Show up when people search for what you sell."),
+    ("facebook-ads", "Facebook ads", "Reach buyers before they start searching."),
+    ("ai-automations", "AI automations", "Every lead answered and followed up, on its own."),
     ("social-media", "Social media", "Posting that backs up your ads."),
 ]
 
@@ -91,7 +95,7 @@ def footer(p):
     <div class="cols">
       <div>
         <a class="brand" href="{p}index.html" aria-label="ZippyScale home">{MARK}<span>ZippyScale</span></a>
-        <p style="margin-top:14px;max-width:34ch">Websites, landing pages, ad creatives, paid ads and social media, built and run by one team.</p>
+        <p style="margin-top:14px;max-width:34ch">AEO, websites and branding, landing pages, ad creatives, Google and Facebook ads, AI automations and social media, run by one team.</p>
       </div>
       <div><h4>Services</h4><ul>{svc}</ul></div>
       <div><h4>Company</h4><ul><li><a href="{p}work/">Client work</a></li><li><a href="{p}realtors/">For realtors</a></li><li><a href="{p}contact/">Contact</a></li><li><a href="{p}privacy.html">Privacy</a></li></ul></div>
@@ -145,11 +149,30 @@ def pic_grid(p, names, lazy=True, fx=""):
         img(p, n, "Finished clinic posted on social", 600, 600, lazy=lazy) for n in names) + "</div>"
 
 
+def pic_answer(fx=""):
+    return f"""<div class="pic pic-answer shot"{fxa(fx)}>
+  <div class="q">Who should I hire to build a dental clinic in Vancouver?</div>
+  <div class="a"><span class="mono">AI answer</span><p>A few firms come up for clinic-only builds. <mark>Your business</mark> is named for design and construction under one contract, with finished dental clinics you can see.</p>
+  <ul><li>yourbusiness.com</li><li>Google Business Profile</li><li>Industry directory</li></ul></div>
+</div>"""
+
+
+def pic_search(fx=""):
+    return f"""<div class="pic pic-search shot"{fxa(fx)}>
+  <div class="bar">medical clinic contractor vancouver</div>
+  <div class="res ad"><span class="mono">Sponsored</span><b>Your business</b><h4>Clinic design and build, one team</h4><p>Medical, dental and pharmacy fit-outs. See finished clinics and check your unit.</p></div>
+  <div class="res"><b>Directory listing</b><h4>Contractors near you</h4><p>A list of general contractors in your area.</p></div>
+  <div class="res"><b>Another builder</b><h4>Commercial renovations</h4><p>Offices, retail and restaurants.</p></div>
+</div>"""
+
+
 def next_four(p, skip):
-    links = "".join(f'<a href="{p}services/{s}/"><b>{n}</b><span>{d}</span></a>' for s, n, d in SERVICES if s != skip)
+    i = [s for s, _, _ in SERVICES].index(skip)
+    pick = [SERVICES[(i + k) % len(SERVICES)] for k in range(1, 5)]
+    links = "".join(f'<a href="{p}services/{s}/"><b>{n}</b><span>{d}</span></a>' for s, n, d in pick)
     return f"""<section class="sec g-cloud" aria-labelledby="next-h">
   <div class="wrap">
-    <div class="sec-head"><h2 id="next-h">It works best with the other four.</h2><p>A good page cannot save a weak ad, and a good ad leaks into a slow page. These are the pieces around this one.</p></div>
+    <div class="sec-head"><h2 id="next-h">It works best with the rest.</h2><p>A good page cannot save a weak ad, and a good ad leaks into a slow page. These are the pieces around this one.</p></div>
     <nav class="next" aria-label="Other services">{links}</nav>
   </div>
 </section>
@@ -181,22 +204,31 @@ def home():
           <span class="tag" style="--i:3">Ads, running</span>
           <span class="tag" style="--i:4">Social</span>
         </div>
-        <span class="note hand" aria-hidden="true">all five, one team</span>
+        <span class="note hand" aria-hidden="true">all of it, one team</span>
       </div>"""
 
     rows = [
-        ("websites", "Build websites", "A website that answers what your buyer is really asking.",
+        ("aeo", "AEO ranking", "Be the name AI gives when buyers ask who to hire.",
+         "More buyers ask ChatGPT, Gemini or Google's AI answer before they search. We make sure your business is one of the names it gives, with the pages and listings those answers draw from.",
+         ["Buyer questions", "Answer pages", "Listings and reviews", "Monthly check"], pic_answer(fx="glass")),
+        ("websites", "Websites and branding", "A brand and website that answer what your buyer is really asking.",
          "Most sites describe the company. Yours should help a visitor decide. We plan the pages around what people ask before they buy, then write, design and build it.",
-         ["Pages and structure", "Copy", "Design", "Build and launch"], pic_browser(p, "site-design", "The clinic builder’s design page", fx="droste")),
+         ["Brand look", "Pages and structure", "Copy", "Design and build"], pic_browser(p, "site-design", "The clinic builder’s design page", fx="droste")),
         ("landing-pages", "Landing pages", "One page for the ad, built to turn a click into a call.",
          "Ad traffic is impatient. The page has to say what the ad promised and make the next step obvious, on a phone first.",
          ["Message match", "Proof up top", "Form or booking", "Phone, tablet, desktop"], pic_pair(p, "lp-top", "lp-phone", fx="cube")),
         ("ad-creatives", "Ad creatives", "Creatives that come from your world, not a template.",
          "People scroll past anything that looks like an ad. We build each creative around one real idea from your business, in every size the platforms want.",
          ["One idea per ad", "Feed, story and reel sizes", "Copy and headlines"], pic_ads(p, ["curtain", "eyechart", "unit"], fx="shatter")),
-        ("paid-ads", "Run ads", "We run your Meta and Google ads and read the numbers with you.",
-         "Launching is the easy part. The work is watching what the money buys, cutting what does not book calls and backing what does.",
-         ["Tracking", "Account setup", "Launch", "Weekly numbers"], pic_run(p, ["cutaway", "dental"], fx="jelly")),
+        ("google-ads", "Google ads", "Be there when someone searches for exactly what you sell.",
+         "Search buyers already know what they want. We build the campaigns around their real searches, read the search terms every few days and cut what wastes money.",
+         ["Search campaigns", "Search terms", "Conversion tracking", "Weekly numbers"], pic_search(fx="silk")),
+        ("facebook-ads", "Facebook ads", "Reach the buyer before they start searching.",
+         "On Facebook and Instagram, the creative does the targeting. We launch, watch what each ad books and back the ones that work.",
+         ["Account setup", "Pixel and lead events", "Launch", "Weekly numbers"], pic_run(p, ["cutaway", "dental"], fx="jelly")),
+        ("ai-automations", "AI automations", "Every lead answered and followed up, without you chasing it.",
+         "Leads go cold in hours. We connect your forms, CRM, calendar and ads so every lead gets a reply, a booking link and reminders on its own.",
+         ["Instant replies", "CRM", "Booking and reminders", "AI call answering"], pic_flow(["Lead fills your form", "Instant text and email reply", "Books on your calendar", "Reminders before the call"], fx="city")),
         ("social-media", "Social media", "Posting that keeps you visible between the ads.",
          "People check your profile before they call. We plan the posts, make the reels and carousels, and keep the account active so it backs up the ads.",
          ["Monthly plan", "Reels", "Carousels", "Captions"], pic_grid(p, ["post-4", "post-5", "post-6"], fx="silk")),
@@ -209,13 +241,13 @@ def home():
       </a>""" for slug, tag, h, body, chips, pic in rows)
 
     html = head(p, "ZippyScale | Websites, ads, creatives and social, run by one team",
-                "We build your website and landing pages, make your ad creatives, run your Meta and Google ads and keep your social going. One team, one number: calls booked.", "")
+                "AEO, websites and branding, landing pages, ad creatives, Google and Facebook ads, AI automations and social media, run by one team. One number: calls booked.", "")
     html += header(p)
     html += f"""<section class="hero g-aqua" aria-labelledby="h1">
   <div class="wrap">
     <div>
       <h1 id="h1" data-fx="glass">Your website, ads and social, run by one team.</h1>
-      <p class="lede">When the web person blames the ads and the ad person blames the page, nobody owns your leads. We build the site and landing pages, make the creatives, run the ads and keep your social going. One team, answering for one number: <span class="u-lime">calls booked</span>.</p>
+      <p class="lede">When the web person blames the ads and the ad person blames the page, nobody owns your leads. We build the brand, site and landing pages, make the creatives, run Google and Facebook ads, automate the follow-up and get you named in AI answers. One team, answering for one number: <span class="u-lime">calls booked</span>.</p>
       <div class="hero-cta"><a class="btn" href="{MAILTO}">Email us your website</a><span class="mono">We reply with what we would fix first.</span></div>
     </div>
     {machine}
@@ -232,7 +264,7 @@ def home():
 
 <section class="sec g-cloud" id="services" aria-labelledby="svc-h">
   <div class="wrap">
-    <div class="sec-head"><h2 id="svc-h">Five jobs most businesses hand to five different people.</h2><p>Each one leans on the others. A sharp ad that lands on a slow page just leaks money. So we do all five and look at them together.</p></div>
+    <div class="sec-head"><h2 id="svc-h">Eight jobs most businesses hand to different people.</h2><p>Each one leans on the others. A sharp ad that lands on a slow page just leaks money. So we do all of it and look at it together.</p></div>
     {svc_html}
   </div>
 </section>
@@ -323,17 +355,35 @@ def fig(p, name, alt, w, h, cap=None, cls=""):
 
 def services():
     p = "../../"
-    service("websites", "Websites",
-            "Websites planned, written, designed and built around the question your buyer is asking. Real layouts for phone, tablet and desktop.",
-            "Websites that help people decide.",
-            "A visitor gives your site a few seconds to answer one question: are these the right people for me? We plan, write, design and build the site around that question.",
+    service("aeo", "AEO ranking",
+            "AEO (answer engine optimization): get your business named when buyers ask ChatGPT, Gemini or Google's AI answer who to hire.",
+            "Be the name AI gives when buyers ask.",
+            "Your buyer types a whole question into ChatGPT or Google and gets an answer with a few names in it. If you are not one of them, you never hear about that buyer. We work to make you one of the names.",
+            pic_answer(fx="glass"),
+            "What we do", "AI answers draw on what the web already says about you. We make sure it says the right things, in the right places.",
+            [("Buyer questions", "We find the questions your buyers actually ask before they hire someone like you."),
+             ("Answer pages", "Clear pages on your site that answer those questions in plain words."),
+             ("Structured data", "Markup that tells search engines and AI what your business is, where and what it does."),
+             ("Listings and reviews", "Your Google Business Profile, directories and reviews kept complete and consistent."),
+             ("Monthly check", "We ask the AI tools your buyers' questions every month and show you where you appear.")],
+            "How it works",
+            "Four steps, repeated every month, because the answers change as the web changes.",
+            pic_flow(["Find the questions buyers ask", "Answer them on your site", "Get named on sites AI reads", "Check what AI says each month"], fx="city"),
+            "Email us your website")
+
+    service("websites", "Websites and branding",
+            "Branding and websites planned, written, designed and built around the question your buyer is asking. Real layouts for phone, tablet and desktop.",
+            "A brand and website that help people decide.",
+            "A visitor gives you a few seconds to answer one question: are these the right people for me? We shape the brand and plan, write, design and build the site around that question.",
             pic_browser(p, "site-home", "The clinic builder’s home page", lazy=False, fx="droste"),
-            "What we build", "Everything from the first page plan to launch day.",
-            [("Structure", "Which pages you need and what each one has to answer, planned before any design."),
+            "What we build", "Everything from the brand look to launch day.",
+            [("Brand", "Logo, colours, type and voice that look like one company everywhere you show up."),
+             ("Structure", "Which pages you need and what each one has to answer, planned before any design."),
              ("Copy", "Written from your buyer's side of the table, in plain words."),
              ("Design", "A look that fits your brand, with its own layout for phone, tablet and desktop."),
              ("Build", "Fast, hand-built pages you own, with the basics search engines need."),
-             ("Launch", "We put it live and fix what the first real visitors show us.")],
+             ("Launch", "We put it live and fix what the first real visitors show us."),
+             ("Brand guide", "One page your team and suppliers can follow so it stays consistent.")],
             "Built for a clinic builder",
             "A clinic builder’s site that lets a doctor walk through their future clinic before anything is built.",
             '<div class="example" data-fx="city">' + fig(p, "site-design", "The clinic builder’s design page with a 3D clinic plan", 1600, 1000, "Design page with the clinic walk-through")
@@ -357,7 +407,7 @@ def services():
             + fig(p, "lp-phone", "The clinic builder’s landing page on a phone", 780, 1688, "The top of the page on a phone", "tall") + "</div>",
             "Email us your ad link")
 
-    service("ad-creatives", "Ad creatives",
+    service("ad-creatives", "Creatives for ads",
             "Ad creatives built around one real idea from your business, in feed, story and reel sizes, with copy to match.",
             "Ad creatives built around your world.",
             "A stock photo and a headline gets scrolled past. We pick one real thing from your business, build the ad around it and make it in every size the feed, stories and reels need.",
@@ -375,23 +425,56 @@ def services():
             + fig(p, "ad-receipt", "Clinic builder ad creative built around a receipt", 720, 900) + "</div>",
             "Email us your current ads")
 
-    service("paid-ads", "Paid ads",
-            "Meta and Google ads set up, launched and run by the same team that makes the creative and the landing page.",
-            "Paid ads, run by the people who made them.",
-            "When the creative, the page and the ad account sit with one team, nobody can blame the other piece. We set up, launch and run your Meta and Google ads, and show you what each week bought.",
-            pic_run(p, ["dental", "vetmove"], lazy=False, fx="jelly"),
-            "What running your ads means", "The spend is yours. Making it book calls is our job.",
-            [("Tracking first", "Pixel, conversions and lead events checked before a dollar is spent."),
-             ("Simple structure", "Campaigns kept simple so the platforms can learn, with the creative doing the targeting."),
-             ("Launch", "Ads, pages and forms go live together and get tested the way a visitor uses them."),
-             ("Weekly read", "Cost, clicks, page views and leads, read every week with what we are changing and why."),
-             ("Search terms", "On Google, we review what people actually searched and cut the waste.")],
+    service("google-ads", "Google ads",
+            "Google search ads built around what your buyers really type, with search terms read every few days and every call and form tracked.",
+            "Google ads for people already searching.",
+            "Someone searching for what you sell is close to buying. We put you in front of them with ads that match their exact search, and stop paying for the searches that never turn into calls.",
+            pic_search(fx="cube"),
+            "What running Google ads means", "The spend is yours. Making it book calls is our job.",
+            [("Tracking first", "Calls, forms and bookings tracked before a dollar is spent."),
+             ("Search campaigns", "Ad groups built around real buyer searches, with ads that repeat their words."),
+             ("Search terms", "We read what people actually searched every few days and block the waste."),
+             ("Landing pages", "Every ad points at a page that answers that search, not your home page."),
+             ("Weekly read", "Cost, clicks, calls and leads, read every week with what we are changing and why.")],
             "Run for a clinic builder",
-            "Meta and Google ads for clinic owners, all pointing at one landing page.",
+            "Search campaigns for clinic owners who are building, moving or renovating, pointing at one landing page.",
+            '<div class="example" data-fx="city">' + fig(p, "lp-projects", "Finished clinics on the clinic builder’s landing page", 1600, 1000, "Where the searches land")
+            + fig(p, "site-phone", "The clinic builder’s site on a phone", 780, 1688, "Most searches happen on a phone", "tall") + "</div>",
+            "Email us your ad account goals")
+
+    service("facebook-ads", "Facebook ads",
+            "Facebook and Instagram ads set up, launched and run by the same team that makes the creative and the landing page.",
+            "Facebook ads, run by the people who made them.",
+            "On Facebook and Instagram nobody is searching for you yet. The creative has to stop the right person. We make it, launch it, and show you what each week bought.",
+            pic_run(p, ["dental", "vetmove"], lazy=False, fx="jelly"),
+            "What running Facebook ads means", "The spend is yours. Making it book calls is our job.",
+            [("Tracking first", "Pixel, conversions and lead events checked before a dollar is spent."),
+             ("Simple structure", "Campaigns kept simple so Meta can learn, with the creative doing the targeting."),
+             ("Launch", "Ads, pages and forms go live together and get tested the way a visitor uses them."),
+             ("Lead results", "Leads that turn into real calls get sent back to Meta, so it finds more like them."),
+             ("Weekly read", "Cost, clicks, page views and leads, read every week with what we are changing and why.")],
+            "Run for a clinic builder",
+            "Facebook and Instagram ads for clinic owners, all pointing at one landing page.",
             '<div class="example three" data-fx="city">' + fig(p, "ad-peds", "Clinic builder ad for a pediatric clinic", 720, 900)
             + fig(p, "ad-curtain", "Clinic builder ad built around a privacy curtain", 720, 900)
             + fig(p, "ad-eyechart", "Clinic builder ad built around an eye chart", 720, 900) + "</div>",
             "Email us your ad account goals")
+
+    service("ai-automations", "AI automations",
+            "AI automations that answer every lead, book the call and send the reminders, connected to your forms, CRM, calendar and ads.",
+            "Every lead answered, without you chasing it.",
+            "A lead who waits a day has usually called someone else. We connect your forms, CRM, calendar and ad accounts so every lead hears back right away and gets walked to a booked call.",
+            pic_flow(["Lead fills your form", "Instant text and email reply", "Books on your calendar", "Reminders before the call"], fx="silk"),
+            "What we automate", "The follow-up your team means to do but cannot always get to.",
+            [("Instant replies", "A text and email go out the moment a lead comes in, in your voice."),
+             ("CRM", "Every lead lands in one place with where it came from and what happened next."),
+             ("Booking and reminders", "A booking link, then reminders so fewer calls get missed."),
+             ("AI call answering", "An AI voice answers missed calls, takes the details and books the callback."),
+             ("Back to the ads", "Leads that become real calls get reported to Meta and Google, so the ads learn.")],
+            "Built for a clinic builder",
+            "Ad leads land in their CRM, the team is told right away, and the result goes back to the ad account.",
+            pic_flow(["Ad lead", "Into the CRM", "Team told right away", "Result sent back to the ads"], fx="city"),
+            "Email us how you follow up today")
 
     service("social-media", "Social media",
             "Social media planned and made for you: reels, carousels and captions that back up what your ads say.",
@@ -505,12 +588,12 @@ def clinic_builder():
         ("websites", "Website", "A site that shows the clinic before it exists.", "Each service page opens on the thing a doctor is trying to picture, like a 3D plan of their future clinic.", pic_browser(p, "site-design", "Clinic builder design page", fx="droste")),
         ("landing-pages", "Landing page", "One page for every ad.", "All Meta traffic goes to one page with one message, so every ad builds on the same promise.", pic_pair(p, "lp-top", "lp-phone", fx="cube")),
         ("ad-creatives", "Ad creatives", "Hooks from a clinic owner's world.", "Each creative is built around one object from their world, made in three sizes.", pic_ads(p, ["glass", "corridor", "receipt"], fx="shatter")),
-        ("paid-ads", "Ads, running", "Meta and Google, read every week.", "We run the accounts and look at cost, clicks, page views and leads together with the pages and creatives.", pic_run(p, ["cutaway", "vetmove"], fx="jelly")),
+        ("facebook-ads", "Ads, running", "Facebook and Google, read every week.", "We run the accounts and look at cost, clicks, page views and leads together with the pages and creatives.", pic_run(p, ["cutaway", "vetmove"], fx="jelly")),
         ("social-media", "Social", "Real clinics, posted.", "Finished builds, the team and the process, so the profile backs up the ads.", pic_grid(p, ["post-1", "post-2", "post-3"], fx="silk")),
     ]
     rows_html = "".join(
         f"""<a class="svc" href="{p}services/{slug}/">
-        <div class="what"><span class="mono">{tag}</span><h3>{h}</h3><p>{body}</p><span class="link go">How we do {tag.lower()}</span></div>
+        <div class="what"><span class="mono">{tag}</span><h3>{h}</h3><p>{body}</p><span class="link go">See {LINKS[slug]}</span></div>
         {pic}
       </a>""" for slug, tag, h, body, pic in rows)
     html += f"""<section class="page-hero g-aqua" aria-labelledby="h1">
