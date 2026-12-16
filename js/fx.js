@@ -147,7 +147,7 @@
     var r = (el.dataset.drosteRect || '0.06,0.12,0.88,0.84').split(',').map(Number);
     var rx = r[0] * W, ry = r[1] * H, k = r[2];
     var fx = rx / (1 - k), fy = ry / (1 - k);
-    var ph = (t * .12) % 1, S = Math.pow(1 / k, ph);
+    var ph = ((it.ph || 0) % 1 + 1) % 1, S = Math.pow(1 / k, ph);
     ctx.reset(); ctx.scale(it.dpr, it.dpr);
     ctx.save(); ctx.beginPath(); ctx.roundRect(0, 0, W, H, 14); ctx.clip();
     ctx.translate(fx, fy); ctx.scale(S, S); ctx.translate(-fx, -fy);
@@ -168,7 +168,7 @@
     gl.uniform2f(U.uCanvas, w, h); gl.uniform4f(U.uRect, it.el.offsetLeft, it.pad, ew, eh); gl.uniform1i(U.uMode, MODES[it.mode]);
     gl.uniform1f(U.uT, t); gl.uniform1f(U.uAmp, it.amp); gl.uniform1f(U.uProg, it.prog); gl.uniform1i(U.uTex, 0);
     gl.uniform2f(U.uPtr, it.lx, it.ly);
-    gl.uniform2f(U.uPtrUv, it.gx, it.gy); gl.uniform1f(U.uR, Math.min(.36, 115 / Math.max(eh, 1))); gl.uniform1f(U.uAsp, ew / Math.max(eh, 1));
+    gl.uniform2f(U.uPtrUv, it.gx, it.gy); gl.uniform1f(U.uR, Math.max(1e-4, Math.min(.36, 115 / Math.max(eh, 1)) * (it.mode === 'glass' ? (it.lens || 0) : 1))); gl.uniform1f(U.uAsp, ew / Math.max(eh, 1));
     if (it.mode === 'cube') {
       gl.uniform1f(U.uAngle, it.angle || 0);
       var sideFirst = (it.angle || 0) > 0;
@@ -186,8 +186,8 @@
       var it = items[i]; if (!it.vis || !it.ready) continue;
       var R = it.cv.getBoundingClientRect(), elTop = R.top + it.pad, elH = R.height - it.pad * 2;
       var inside = px > R.left && px < R.right && py > elTop && py < elTop + elH;
-      if (it.mode === 'droste') { drawDroste(it, t); continue; }
-      if (it.mode === 'silk') { var target = 7 + Math.min(Math.abs(v) * .8, 34); it.amp += (target - it.amp) * Math.min(1, dt * 3); }
+      if (it.mode === 'droste') { if (v) { it.ph = (it.ph || 0) + v * .0012; drawDroste(it, t); } continue; }
+      if (it.mode === 'silk') { var target = Math.min(Math.abs(v) * .6, 22); it.amp += (target - it.amp) * Math.min(1, dt * (target > it.amp ? 4 : 2.5)); if (it.amp < .05) it.amp = 0; }
       if (it.mode === 'jelly') {
         var kick = Math.min(Math.abs(v) * .25, 6) + (inside && ptrMoved ? 1.4 : 0);
         it.ampV += (-it.amp * 60 - it.ampV * 5) * dt + kick; it.amp += it.ampV * dt; it.amp = Math.max(-18, Math.min(18, it.amp));
@@ -204,7 +204,8 @@
       if (it.mode === 'glass') {
         var tx, ty;
         if (inside) { tx = (px - R.left) / R.width; ty = (py - elTop) / elH; }
-        else { tx = .5 + .38 * Math.sin(t * .45); ty = .55 + .25 * Math.sin(t * .7 + 1); }
+        else { tx = it.gx; ty = it.gy; }
+        it.lens = (it.lens || 0) + ((inside ? 1 : 0) - (it.lens || 0)) * Math.min(1, dt * 6);
         it.gx += (tx - it.gx) * Math.min(1, dt * 7); it.gy += (ty - it.gy) * Math.min(1, dt * 7);
       }
       it.lx = px - R.left; it.ly = py - R.top;
