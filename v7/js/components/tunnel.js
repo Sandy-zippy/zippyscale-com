@@ -17,7 +17,7 @@ export default function tunnel(sec) {
     if (motionOn()) render(P);
   };
   chips.forEach(c => c.addEventListener('click', () => pick(c.getAttribute('aria-pressed') === 'true' ? '' : c.dataset.ind)));
-  if (!motionOn()) { sec.classList.add('is-static'); return; }
+  if (!motionOn() || innerWidth < 900) { sec.classList.add('is-static'); return; }
   sec.classList.add('is-pinned');
   const geo = all.map((c, k) => { const a = k * 137.5 * Math.PI / 180; return { c: Math.cos(a), s: Math.sin(a), rx: .3 + k % 3 * .07, ry: .27 + k % 2 * .08 }; });
   const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
