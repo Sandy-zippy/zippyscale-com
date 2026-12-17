@@ -1,0 +1,119 @@
+/* About. Borrowed from our clinic builder site's about page: hero strip, words reveal, pinned dark office map,
+   value panels; plus a 2x2 process with step tags and a checklist that ticks. */
+
+/* 01 opener: headline, then a strip of real work screens that slides with scroll */
+.ab-open{background:var(--cloud);padding:calc(var(--head-h) + var(--s-9)) 0 var(--s-9);overflow:hidden}
+.ab-open-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s-8);align-items:end}
+.ab-open .h1{max-width:16ch}
+.ab-open-r{display:grid;gap:var(--s-5);padding-bottom:var(--s-2)}
+.ab-open-r .t-lead{color:var(--ink-2)}
+.ab-strip{margin-top:var(--s-8)}
+.ab-strip ul{list-style:none;margin:0;padding:0 var(--edge);display:flex;gap:var(--s-4);width:max-content;transform:translateX(calc(var(--slide,0) * -18%))}
+.ab-strip li{flex:none;width:clamp(180px,19vw,290px);aspect-ratio:4/5;border-radius:var(--r-lg);overflow:hidden;border:1.5px solid var(--jet);background:var(--aqua)}
+.ab-strip li:nth-child(even){margin-top:var(--s-7)}
+.ab-strip img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+@media (max-width:899px){.ab-open{padding-top:calc(var(--head-h) + var(--s-6))}.ab-open-in{grid-template-columns:1fr;gap:var(--s-5)}.ab-strip{margin-top:var(--s-6)}.ab-strip li{width:150px}.ab-strip li:nth-child(even){margin-top:var(--s-5)}}
+
+/* 02 one sentence, read word by word; three lines meet at one dot (you) */
+.ab-one{background:var(--aqua);padding:var(--s-10) 0}
+.ab-one-in{display:grid;gap:var(--s-6)}
+.ab-one .display{max-width:20ch}
+.reveal-words span{opacity:calc(.34 + .66 * var(--w,1))}
+.ab-funnel{width:min(100%,600px);height:auto;overflow:visible}
+.ab-funnel path{fill:none;stroke:var(--jet);stroke-width:2;stroke-dasharray:1;stroke-dashoffset:0}
+.ab-funnel circle{fill:var(--cloud);stroke:var(--jet);stroke-width:2}
+.ab-funnel .you{fill:var(--lime)}
+html.motion .ab-funnel path{stroke-dashoffset:calc(1 - var(--fd,1))}
+
+/* 03 map: dark stage, Vancouver first, then BC, then the work east */
+.ab-map .map-stage{background:var(--jet);border:1.5px solid var(--jet)}
+.bcmap{position:absolute;inset:0;width:100%;height:100%}
+.bcmap .zoom{transform-origin:420px 690px;transition:transform 1.1s var(--ease-out)}
+.bcmap .bc{fill:rgb(var(--cloud-rgb) / .08);stroke:rgb(var(--cloud-rgb) / .5);stroke-width:1.5;transition:fill .8s}
+.bcmap .ab{fill:none;stroke:rgb(var(--cloud-rgb) / .22);stroke-width:1.2}
+.bcmap .dot{fill:var(--lime)}
+.bcmap .ring{fill:none;stroke:var(--lime);stroke-width:2;opacity:.6}
+.bcmap .route,.bcmap .route2{fill:none;stroke:var(--lime);stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s var(--ease-out)}
+.bcmap .route2{stroke:var(--aqua);stroke-width:2.5}
+.map-stage .pin-lab{position:absolute;margin:0;padding:8px 14px;border-radius:var(--r-pill);background:var(--cloud);color:var(--jet);font:600 var(--t-2)/1 var(--sans);opacity:0;transform:translateY(8px);transition:opacity .5s,transform .6s var(--ease-out)}
+.map-stage .lab-van{left:29%;top:84%;display:flex;gap:8px;align-items:center}
+.map-stage .lab-van i{width:8px;height:8px;border-radius:50%;background:var(--lime);border:1.5px solid var(--jet)}
+.map-stage .lab-bc{left:8%;top:36%;background:var(--aqua)}
+.map-stage .lab-to{right:var(--s-5);top:61%;background:var(--lime)}
+.map-stage .lab-ca{right:var(--s-5);top:76%;background:var(--aqua)}
+/* states: 0 Vancouver close, 1 BC, 2 Toronto, 3 Canada (also the static end state) */
+.map-stage[data-s="0"] .zoom{transform:scale(2.4)}
+.map-stage:not([data-s="0"]) .bc{fill:rgb(var(--aqua-rgb, 133 206 209) / .55)}
+.map-stage .lab-van{opacity:1;transform:none}
+.map-stage:not([data-s="0"]) .lab-bc{opacity:1;transform:none}
+.map-stage[data-s="2"] .route,.map-stage[data-s="3"] .route,.map-stage[data-s="3"] .route2{stroke-dashoffset:0}
+.map-stage[data-s="2"] .lab-to,.map-stage[data-s="3"] .lab-to,.map-stage[data-s="3"] .lab-ca{opacity:1;transform:none}
+.ab-map.is-static .pin-stage{display:block;height:min(56svh,420px);margin:0 var(--gutter) var(--s-8)}
+.ab-map.is-static .pin-step{display:grid}
+@media (max-width:899px){.map-stage .lab-van{left:auto;right:42%;top:86%}.map-stage .pin-lab{font-size:var(--t-1)}}
+
+/* 04 promises: four panels, each with its own small drawn screen */
+.prom{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s-5)}
+.prom li{display:grid;gap:var(--s-4);align-content:start;padding:var(--s-5);border-radius:var(--r-lg);border:1.5px solid var(--jet);background:var(--cloud)}
+.prom li:nth-child(2){background:var(--aqua)}.prom li:nth-child(3){background:var(--lime)}.prom li:nth-child(4){background:var(--aqua-wash)}
+.prom li>p{font-size:var(--t-2);color:var(--ink-2);border-top:1.5px solid var(--jet);padding-top:var(--s-3)}
+.prom li>p .t-tag{display:block;color:var(--jet);margin-bottom:6px}
+.mini{display:grid;gap:8px;padding:var(--s-4);border-radius:var(--r-md);border:1.5px solid var(--jet);background:var(--cloud);min-height:150px;align-content:center;font-size:var(--t-1)}
+.mini p{display:flex;align-items:center;gap:8px;margin:0}
+.mini-mail p:first-child{justify-content:space-between;font-family:var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.mini-mail p span{width:9ch;flex:none}
+.mini-mail p i{height:10px;border-radius:5px;background:var(--electric);width:var(--w)}
+html.motion .mini-mail p i{transform:scaleX(0);transform-origin:0 50%;transition:transform .9s var(--ease-out) .3s}
+html.motion .in .mini-mail p i{transform:none}
+.mini-ok .shot{display:grid;gap:6px;padding:10px;border-radius:8px;background:var(--aqua-wash)}
+.mini-ok .shot i{height:8px;border-radius:4px;background:rgb(var(--jet-rgb) / .2)}.mini-ok .shot i:first-child{width:60%;height:12px;background:var(--jet)}
+.mini-ok p{justify-content:space-between}
+.btn-s{padding:8px 14px;border-radius:var(--r-pill);background:var(--lime);border:1.5px solid var(--jet);font-weight:600}
+.chk{width:28px;height:28px;border-radius:50%;background:var(--jet);display:grid;place-items:center}
+.chk svg,.box svg{width:16px;height:16px;fill:none;stroke:var(--lime);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.mini-own p{justify-content:flex-start;padding:6px 0;border-bottom:1px solid var(--line-2)}
+.mini-own p b{margin-left:auto;font:500 var(--t-1)/1 var(--mono);text-transform:uppercase;padding:4px 8px;border-radius:var(--r-pill);background:var(--lime);border:1px solid var(--jet)}
+.mini-own .f{width:16px;height:12px;border-radius:2px;background:var(--electric)}
+.mini-chat p{display:grid;gap:5px;padding:10px;border-radius:12px;max-width:75%}
+.mini-chat p i{height:8px;border-radius:4px;background:currentColor;opacity:.5}
+.mini-chat .in{background:var(--aqua-wash);color:var(--jet)}
+.mini-chat .out{background:var(--jet);color:var(--cloud);justify-self:end;margin-left:auto}
+.mini-chat .out i:last-child{width:60%}
+@media (max-width:1023px){.prom{grid-template-columns:1fr 1fr}}
+@media (max-width:599px){.prom{grid-template-columns:1fr}}
+
+/* 05 how a project runs: 2 x 2 with step tags, each card comes in after the last */
+.ab-run{background:var(--aqua-wash)}
+.run-wrap{position:relative}
+
+
+.run{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:var(--s-8) var(--s-10)}
+.run li{display:grid;gap:var(--s-3);align-content:start;padding:var(--s-6);border-radius:var(--r-lg);border:1.5px solid var(--jet);background:var(--cloud)}
+.run li:nth-child(4){background:var(--lime)}
+.run svg{width:44px;height:44px;fill:none;stroke:var(--jet);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.run .tag{justify-self:start}
+.run p{font-size:var(--t-3)}
+@media (max-width:767px){.run{grid-template-columns:1fr;gap:var(--s-5)}}
+
+/* 06 what we need: a checklist; each box ticks in turn when it comes into view */
+.ab-need{background:var(--cloud)}
+.need-in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s-8);align-items:start}
+.need{list-style:none;margin:0;padding:0;display:grid;border-top:1.5px solid var(--jet)}
+.need li{display:grid;grid-template-columns:40px 1fr;gap:var(--s-4);padding:var(--s-5) 0;border-bottom:1.5px solid var(--jet)}
+.need .tag{margin-bottom:var(--s-2)}
+.need p{font-size:var(--t-3)}
+.box{width:36px;height:36px;border-radius:10px;border:1.5px solid var(--jet);display:grid;place-items:center;background:var(--jet)}
+.box path{stroke-dasharray:1;stroke-dashoffset:0}
+html.motion .need[data-reveal]{opacity:1;transform:none}
+html.motion .need .box{background:var(--cloud);transition:background .3s calc(.25s + var(--i) * .3s)}
+html.motion .need .box path{stroke-dashoffset:1;transition:stroke-dashoffset .4s var(--ease-out) calc(.3s + var(--i) * .3s)}
+html.motion .need.in .box{background:var(--jet)}
+html.motion .need.in .box path{stroke-dashoffset:0}
+@media (max-width:899px){.need-in{grid-template-columns:1fr;gap:var(--s-5)}}
+/* labels sit in the stage corners (no floating badges) */
+.map-stage .pin-lab{inset:auto}
+.map-stage .lab-bc{left:var(--s-4);top:var(--s-4)}
+.map-stage .lab-van{left:var(--s-4);bottom:var(--s-4)}
+.map-stage .lab-to{right:var(--s-4);top:var(--s-4)}
+.map-stage .lab-ca{right:var(--s-4);bottom:var(--s-4)}
+@media (max-width:899px){.map-stage .lab-van{left:var(--s-4);right:auto;top:auto}}
