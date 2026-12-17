@@ -1,0 +1,42 @@
+/* Contact. Borrowed from our clinic builder site's contact page: steps on the left, the message on the right;
+   then a small office map and a plain question list. Nothing is posted: the steps only fill a mailto. */
+.co-form{background:var(--aqua);padding:calc(var(--head-h) + var(--s-8)) 0 var(--s-10)}
+.co-in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:var(--s-8);align-items:start}
+.co-copy{display:grid;gap:var(--s-5)}
+.co-copy .h1{max-width:15ch}
+.co-direct{display:flex;align-items:center;gap:var(--s-4);flex-wrap:wrap}
+.btn--ghost{background:var(--cloud)}
+.co-steps{list-style:none;margin:var(--s-3) 0 0;padding:0;display:grid;gap:var(--s-4)}
+.co-steps li{display:grid;gap:var(--s-3);padding:var(--s-5);border-radius:var(--r-lg);border:1.5px solid var(--jet);background:var(--cloud)}
+.co-steps .tag{justify-self:start}
+.co-steps label,.co-steps p{font-weight:600;font-size:var(--t-3)}
+.co-steps input,.co-steps textarea{width:100%;font:400 var(--t-3)/1.4 var(--sans);padding:12px 14px;border-radius:var(--r-md);border:1.5px solid var(--line-2);background:#fff;color:var(--jet);resize:vertical}
+.co-steps input:focus,.co-steps textarea:focus{outline:2px solid var(--electric);outline-offset:1px;border-color:var(--jet)}
+.co-prev{position:sticky;top:calc(var(--head-h) + var(--s-5))}
+.co-body [data-out].ph{color:var(--ink-3)}
+.co-body li{font-size:var(--t-3);word-break:break-word}
+html.motion .co-body [data-out]{transition:color .3s}
+@media (max-width:899px){.co-form{padding-top:calc(var(--head-h) + var(--s-6))}.co-in{grid-template-columns:1fr}.co-prev{position:static}}
+
+.co-where{background:var(--cloud)}
+.where{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s-8);align-items:center;margin-top:var(--s-6)}
+.where-map{position:relative;margin:0;aspect-ratio:4/3;border-radius:var(--r-lg);overflow:hidden;background:var(--jet);border:1.5px solid var(--jet)}
+.where-map .bcmap{position:absolute;inset:0;width:100%;height:100%}
+.where-map .zoom{transform:translate(8%,0) scale(1)}
+.where-map .bc{fill:rgb(var(--aqua-rgb) / .55);stroke:rgb(var(--cloud-rgb) / .5);stroke-width:1.5}
+.where-map .ab{fill:none;stroke:rgb(var(--cloud-rgb) / .22);stroke-width:1.2}
+.where-map .dot{fill:var(--lime)}
+.where-map .ring{fill:none;stroke:var(--lime);stroke-width:2;transform-origin:420px 690px;transform-box:view-box}
+html.motion .where-map .ring{animation:ping 2.4s var(--ease-out) 1 both}
+@keyframes ping{from{transform:scale(.4);opacity:1}to{transform:scale(2.4);opacity:0}}
+.where-map .pin-lab{position:absolute;left:var(--s-4);bottom:var(--s-4);display:flex;gap:8px;align-items:center;padding:8px 14px;border-radius:var(--r-pill);background:var(--cloud);font:600 var(--t-2)/1 var(--sans)}
+.where-map .pin-lab i{width:8px;height:8px;border-radius:50%;background:var(--lime);border:1.5px solid var(--jet)}
+.where dl{margin:0;display:grid;border-top:1.5px solid var(--jet)}
+.where dl>div{display:grid;grid-template-columns:8rem 1fr;gap:var(--s-4);padding:var(--s-5) 0;border-bottom:1.5px solid var(--jet);align-items:baseline}
+.where dd{margin:0;font-size:var(--t-4);letter-spacing:-.01em}
+@media (max-width:899px){.where{grid-template-columns:1fr;gap:var(--s-6)}.where dl>div{grid-template-columns:1fr;gap:var(--s-2)}.where dd{font-size:var(--t-3)}}
+.where-map .ab{display:none}
+.where-map .zoom{transform:none}
+.where-map .dot{r:12px}
+.where-map .pin-lab{bottom:auto;top:var(--s-4);left:auto;right:var(--s-4)}
+.where-map{aspect-ratio:1/1;max-width:440px}
