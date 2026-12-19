@@ -1,0 +1,100 @@
+[
+ {
+  "id": "specific-not-superlative",
+  "level": "HARD",
+  "pass": true,
+  "detail": "no unsupported superlatives",
+  "why": "Ch 7: \"Best in the world\" claims the expected and makes readers discount everything else. Replace with a number or a named fact."
+ },
+ {
+  "id": "enough-specifics",
+  "level": "SOFT",
+  "pass": true,
+  "detail": "8 numbers + 29 named things, want >= 5",
+  "why": "Ch 7: \"three and one-third times the light\" beats \"more light\". Facts carry full weight; generalities none."
+ },
+ {
+  "id": "numbers-in-claim-register",
+  "level": "HARD",
+  "pass": true,
+  "detail": "all 8 numbers are in the register",
+  "why": "Ch 11: claims are checked before they run (\"chemists are employed to prove or disprove doubtful claims\"). House rule: no invented or uncited claims."
+ },
+ {
+  "id": "reader-first",
+  "level": "HARD",
+  "pass": true,
+  "detail": "you/your 26 vs we/our/brand 9",
+  "why": "Ch 3: \"Remember the people you address are selfish.\" Talk about their side; the natural result is to buy."
+ },
+ {
+  "id": "no-buy-pressure",
+  "level": "SOFT",
+  "pass": true,
+  "detail": "no hard-sell asks",
+  "why": "Ch 3: \"The best ads ask no one to buy.\" Offer information, a proof, a next step of service."
+ },
+ {
+  "id": "no-rival-attack",
+  "level": "HARD",
+  "pass": true,
+  "detail": "no rival named or knocked",
+  "why": "Ch 18: \"To attack a rival is never good advertising.\" The selfish purpose shows."
+ },
+ {
+  "id": "positive-frame",
+  "level": "SOFT",
+  "pass": true,
+  "detail": "positive",
+  "why": "Ch 18: positive ads \"outpull the other four to one\". Show the finished clinic, not the mess. (A problem lead is still fine for problem-aware readers: direct-response decides.)"
+ },
+ {
+  "id": "no-fine-writing",
+  "level": "SOFT",
+  "pass": true,
+  "detail": "plain words",
+  "why": "Ch 2: \"fine writing is a distinct disadvantage\". It reveals the hook. Write like a plain, sincere salesman."
+ },
+ {
+  "id": "not-loud",
+  "level": "SOFT",
+  "pass": true,
+  "detail": "0 \"!\" and 0 all-caps words []",
+  "why": "Ch 2: big type and shouting are \"like loud conversation\". They gain no attention worth while."
+ },
+ {
+  "id": "salesman-plain",
+  "level": "SOFT",
+  "pass": true,
+  "detail": "average sentence 6 words",
+  "why": "Ch 2: brief, clear, convincing, as a salesman talks."
+ },
+ {
+  "id": "headline-selects-buyer",
+  "level": "HARD",
+  "pass": true,
+  "detail": "headline: \"Your ads should fill your calendar.\"",
+  "why": "Ch 5: \"Hey there, Bill Jones.\" The headline picks out the people you can interest, and them only."
+ },
+ {
+  "id": "not-blind-headline",
+  "level": "SOFT",
+  "pass": true,
+  "detail": "\"Your ads should fill your calendar.\"",
+  "why": "Ch 5: a blind or clever headline attracts many who can never buy, and the right ones miss it."
+ },
+ {
+  "id": "cta-with-contact",
+  "level": "SOFT",
+  "pass": true,
+  "detail": "action: yes; contact detail: yes",
+  "why": "Ch 4: the coupon catches the decision before it is forgotten. House rule: the CTA gives the contact details."
+ },
+ {
+  "id": "cta-not-banned",
+  "level": "HARD",
+  "pass": true,
+  "detail": "none",
+  "why": ""
+ }
+]

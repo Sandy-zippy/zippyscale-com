@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="zs-gate" content="landing-page-build">
+<title>Social media for service businesses | ZippyScale, Vancouver</title>
+<meta name="description" content="People check your profile before they call. We plan, make and post the carousels and reels that show you're busy and good at it.">
+<link rel="icon" href="../img/favicon-64.png" sizes="64x64">
+<link rel="preload" href="../fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="page.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header data-site-head></header>
+<main id="main">
+
+<!-- 01 hero. Borrows: pet robot pre-order LP hero (one line of copy, one CTA, the product itself in tilted frames under it), run as a pinned story: the phone swipes slide by slide, with step tags. -->
+<section class="sh story" id="top" data-story data-minw="900" data-tail=".1" style="--n:3" aria-labelledby="h-hero">
+  <div class="story-stick sh-stick">
+    <div class="sh-copy">
+      <h1 class="h1" id="h-hero">They check your profile before they call. What do they find?</h1>
+      <p class="t-lead">Your last post is from the spring. It's a stock quote about Monday motivation. They close the app and call someone else.</p>
+      <ul class="ticks"><li>We plan, make and post your content, built from your real jobs.</li><li>Nothing goes up until you've seen it and said yes.</li></ul>
+      <div class="sh-cta">
+        <a class="btn" href="mailto:sandy@zippyscale.com?subject=My%20profile%20link">Email us your profile link <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="t-small">sandy@zippyscale.com. We'll tell you what a stranger sees in five seconds.</p>
+      </div>
+    </div>
+    <figure class="sh-phone-wrap">
+      <div class="phone sh-phone" aria-label="A real carousel, swiping.">
+        <div class="ph-top" aria-hidden="true"><img src="../img/favicon-64.png" alt="" width="64" height="64"><span class="bar" style="--w:42%"></span><span class="dots-h">&middot;&middot;&middot;</span></div>
+        <div class="ph-screen"><div class="sh-track" data-track>
+          <img src="img/hero-1.webp" alt="Carousel cover: Steal my Claude Code stack. Does AI recommend you?" width="1280" height="1600">
+          <img src="img/hero-2.webp" alt="Carousel slide: every issue scored P0, P1 or P2." width="1280" height="1600">
+          <img src="img/hero-3.webp" alt="Carousel slide: the weekly check re-runs every week." width="1280" height="1600">
+        </div></div>
+        <div class="ph-act" aria-hidden="true"><i class="ic heart"></i><i class="ic bubble"></i><i class="ic plane"></i><span class="pdots"><b data-dot></b><b data-dot></b><b data-dot></b></span><i class="ic save"></i></div>
+        <div class="ph-cap" aria-hidden="true"><span class="bar" style="--w:80%"></span><span class="bar" style="--w:55%"></span></div>
+      </div>
+      <figcaption class="sh-label">A real carousel, swiping.</figcaption>
+    </figure>
+    <ol class="sh-steps" role="list" aria-hidden="true">
+      <li><span class="tag" data-step-tag><b>01</b> Cover</span></li>
+      <li><span class="tag" data-step-tag><b>02</b> Inside</span></li>
+      <li><span class="tag" data-step-tag><b>03</b> Last slide</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 02 swipe one yourself. Borrows: sunglasses store product page, section 1 (thumbnail column, big image, details panel on the right). -->
+<section class="sec sec--cloud cv" id="carousels" aria-labelledby="h-cv">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="h-cv">Swipe one yourself</h2>
+      <p class="t-lead">Carousels we made for our founder's own account. Tap a thumbnail to jump in.</p>
+    </div>
+    <div class="cv-tool" data-viewer>
+      <div class="cv-thumbs" role="group" aria-label="Slides"></div>
+      <div class="cv-main"><img data-main src="img/wrapped-1.webp" alt="Claude Wrapped, slide 1" width="1080" height="1350"></div>
+      <div class="cv-side">
+        <div class="chips" role="group" aria-label="Pick a carousel">
+          <button type="button" class="chip" aria-pressed="true" data-set="0">Claude Wrapped</button>
+          <button type="button" class="chip" aria-pressed="false" data-set="1">The jev test</button>
+        </div>
+        <div class="cv-info" data-info="0"><h3 class="h3">Claude Wrapped</h3><p class="t-lead">Four slides on a year of working with Claude.</p></div>
+        <div class="cv-info" data-info="1" hidden><h3 class="h3">The jev test</h3><p class="t-lead">Three slides, built to be swiped to the end.</p></div>
+        <div class="cv-nav"><p class="t-tag"><span>Slide</span> <b data-n>1</b> <span>of</span> <b data-of>4</b></p><button type="button" class="btn cv-next" data-next>Next <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+        <p class="t-small muted">Our founder's own posts. Real slides, nothing mocked up.</p>
+      </div>
+      <div hidden data-sets>
+        <span data-src="img/wrapped-1.webp|img/wrapped-2.webp|img/wrapped-3.webp|img/wrapped-4.webp" data-w="1080" data-h="1350" data-name="Claude Wrapped"></span>
+        <span data-src="img/jev-1.webp|img/jev-2.webp|img/jev-3.webp" data-w="1280" data-h="1600" data-name="The jev test"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 posts that feel like moments. Borrows: sunglasses store home, section 6 "A day on the coast" (three photos, each a moment with a name and one line). -->
+<section class="sec sec--wash mo" id="moments" aria-labelledby="h-mo">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 class="h2" id="h-mo">Posts that feel like moments</h2>
+      <p class="t-lead">A Canadian travel kit brand. Each post is a moment where you'd be glad you packed it.</p>
+    </div>
+    <ul class="mo-grid" role="list">
+      <li data-reveal><figure><img src="img/tk-unexpected.webp" alt="Organic slide: Designed for the unexpected. A man on a backcountry beach with the kit." width="1080" height="1350" loading="lazy"><figcaption><b>Designed for the unexpected.</b> A backcountry beach, the kit in hand.</figcaption></figure></li>
+      <li data-reveal><figure><img src="img/tk-prescribed.webp" alt="Organic slide: Prescribed with purpose. A doctor at a laptop." width="1080" height="1350" loading="lazy"><figcaption><b>Prescribed with purpose.</b> A doctor at a laptop, explaining what's inside.</figcaption></figure></li>
+      <li data-reveal><figure><img src="img/tk-gap.webp" alt="Organic slide: Made for a gap in the system. A kitchen at night." width="1080" height="1350" loading="lazy"><figcaption><b>Made for a gap in the system.</b> A kitchen at night, when the pharmacy's shut.</figcaption></figure></li>
+    </ul>
+    <p class="t-small muted mo-cap">Real organic slides for a travel kit brand, Canada. Logo removed.</p>
+  </div>
+</section>
+
+<!-- 04 a month, planned ahead. Borrows: pet robot open-source LP, section 7 "Built in public" (a timeline you can read at a glance, with a legend). Dates hidden until a real calendar export exists. -->
+<section class="sec sec--cloud mn" id="month" aria-labelledby="h-mn">
+  <div class="wrap mn-grid" data-month>
+    <div class="mn-copy">
+      <div class="sec-head">
+        <h2 class="h2" id="h-mn">A month, planned ahead</h2>
+        <p class="t-lead">You see the whole month before it starts, so nothing goes up in a panic.</p>
+      </div>
+      <ul class="mn-types" role="list">
+        <li><button type="button" class="mn-type" data-t="job" aria-pressed="false"><span class="sw sw--job" aria-hidden="true"></span><span><b>Real jobs.</b> A finished project, a before and after, a detail up close.</span></button></li>
+        <li><button type="button" class="mn-type" data-t="q" aria-pressed="false"><span class="sw sw--q" aria-hidden="true"></span><span><b>Real questions.</b> The things buyers ask you, answered in a carousel.</span></button></li>
+        <li><button type="button" class="mn-type" data-t="ppl" aria-pressed="false"><span class="sw sw--ppl" aria-hidden="true"></span><span><b>Real people.</b> You or your team on camera, if you're up for it.</span></button></li>
+        <li><button type="button" class="mn-type" data-t="time" aria-pressed="false"><span class="sw sw--time" aria-hidden="true"></span><span><b>Timely posts.</b> Holidays and local moments that actually fit your trade.</span></button></li>
+      </ul>
+    </div>
+    <div class="mn-cal" aria-label="A month of posts by type">
+      <div class="mn-legend" aria-hidden="true"><span><i class="sw sw--job"></i>Job</span><span><i class="sw sw--q"></i>Question</span><span><i class="sw sw--ppl"></i>People</span><span><i class="sw sw--time"></i>Timely</span></div>
+      <div class="mn-days" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+      <div class="mn-weeks" data-weeks></div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 four checks per post. Borrows: research store product page, section 3 "What gets tested on every lot" (an annotated example document beside four check cards). -->
+<section class="sec sec--wash ck" id="checks" aria-labelledby="h-ck">
+  <div class="wrap ck-grid" data-checks>
+    <figure class="ck-post" aria-label="A post, annotated with the four checks">
+      <span class="tag ck-ex">Example layout</span>
+      <div class="ck-frame">
+        <div class="ck-head"><span class="ck-av"></span><span class="bar" style="--w:38%"></span></div>
+        <div class="ck-img">
+          <span class="ck-hook"><i></i><i></i></span>
+          <span class="ck-line"><i></i><i></i></span>
+          <span class="ck-logo"></span>
+          <span class="ck-arrow">&rarr;</span>
+        </div>
+        <div class="ck-cap"><span class="bar" style="--w:92%"></span><span class="bar" style="--w:76%"></span><span class="bar ck-next" style="--w:34%"></span></div>
+      </div>
+      <span class="ck-pin" data-pin="0" style="--y:22%">Hook</span>
+      <span class="ck-pin" data-pin="1" style="--y:44%">First line</span>
+      <span class="ck-pin" data-pin="2" style="--y:15%;left:auto;right:0">Brand</span>
+      <span class="ck-pin" data-pin="3" style="--y:86%">Caption</span>
+    </figure>
+    <div class="ck-side">
+      <div class="sec-head">
+        <h2 class="h2" id="h-ck">Four checks per post</h2>
+        <p class="t-lead">Every post passes these before it reaches you for a yes.</p>
+      </div>
+      <ul class="ck-cards" role="list">
+        <li><button type="button" class="ck-card" data-c="0"><span class="tag">Hook</span><span>Would a stranger stop on the first slide or the first second?</span></button></li>
+        <li><button type="button" class="ck-card" data-c="1"><span class="tag">First line</span><span>Does it add to the image, or just repeat it?</span></button></li>
+        <li><button type="button" class="ck-card" data-c="2"><span class="tag">Brand</span><span>Your colours, your type, your logo in the right place.</span></button></li>
+        <li><button type="button" class="ck-card" data-c="3"><span class="tag">Caption</span><span>Useful on its own, with one clear next step.</span></button></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 06 the founder on camera: hidden until real photos of the founder filming exist (copy note). -->
+
+<!-- 07 FAQ. Borrows: research store FAQ, section 2 (long plain list of real questions, answers in one or two lines). -->
+<section class="sec sec--cloud" id="questions" aria-labelledby="h-faq">
+  <div class="wrap faq">
+    <div class="sec-head">
+      <h2 class="h2" id="h-faq">What you're probably wondering</h2>
+      <p class="t-lead">The questions owners ask before they hand over their profile.</p>
+    </div>
+    <div class="acc acc--plain" data-accordion><div class="acc-list">
+      <div class="acc-item"><button type="button" class="acc-q" aria-expanded="true"><span class="n">01</span><span>Who films?</span><i aria-hidden="true"></i></button><div class="acc-a" role="region"><div><p>You film on your phone, or we plan a shoot with you. We send you a shot list either way.</p></div></div></div>
+      <div class="acc-item"><button type="button" class="acc-q" aria-expanded="false"><span class="n">02</span><span>Who posts?</span><i aria-hidden="true"></i></button><div class="acc-a" role="region"><div><p>We do, once you've approved it. You can still post anything yourself.</p></div></div></div>
+      <div class="acc-item"><button type="button" class="acc-q" aria-expanded="false"><span class="n">03</span><span>Will anything go up without my OK?</span><i aria-hidden="true"></i></button><div class="acc-a" role="region"><div><p>No. Every post waits for your yes.</p></div></div></div>
+      <div class="acc-item"><button type="button" class="acc-q" aria-expanded="false"><span class="n">04</span><span>How do you report on it?</span><i aria-hidden="true"></i></button><div class="acc-a" role="region"><div><p>Monthly, in plain words. What got saved, shared and messaged about, and what we'll change.</p></div></div></div>
+      <div class="acc-item"><button type="button" class="acc-q" aria-expanded="false"><span class="n">05</span><span>Will social media alone bring me clients?</span><i aria-hidden="true"></i></button><div class="acc-a" role="region"><div><p>Usually not on its own. It's what people check before they call, so it works best beside ads.</p></div></div></div>
+    </div></div>
+  </div>
+</section>
+
+<!-- 08 contact. Borrows: clinic builder medical sector, section 10 (short form beside a real picture; the banner ends on real work). -->
+<section class="sec sec--aqua sc" id="contact" aria-labelledby="h-ct">
+  <div class="wrap ct" data-mailchips data-to="sandy@zippyscale.com" data-base="My profile link">
+    <div class="ct-copy">
+      <h2 class="h2" id="h-ct">Send us your profile</h2>
+      <p class="t-lead">Send the link. We'll look at it the way a stranger does.</p>
+      <ul class="ticks"><li>Your profile link, on any platform.</li><li>What you sell, and who usually buys it.</li><li>Whether you're happy to be on camera.</li></ul>
+      <div class="ct-chips"><p class="t-small" id="ct-label">Where is your profile?</p><div class="chips" role="group" aria-labelledby="ct-label"><button type="button" class="chip" aria-pressed="false">Instagram</button><button type="button" class="chip" aria-pressed="false">LinkedIn</button><button type="button" class="chip" aria-pressed="false">Facebook</button><button type="button" class="chip" aria-pressed="false">TikTok</button></div></div>
+      <div class="ct-cta"><a class="btn" data-mail-link href="mailto:sandy@zippyscale.com?subject=My%20profile%20link">Write the email <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><p class="t-small">sandy@zippyscale.com. We'll reply with the first three posts we'd make.</p></div>
+    </div>
+    <figure class="sc-fig">
+      <div class="phone sc-phone"><div class="ph-screen"><img src="img/contact-phone.webp" alt="A carousel slide on a phone: your real rankings, Search Console and Claude Code." width="1280" height="1600" loading="lazy"></div></div>
+      <figcaption class="sh-label">A carousel, on a phone.</figcaption>
+    </figure>
+  </div>
+</section>
+
+</main>
+<footer data-site-foot></footer>
+<script type="module" src="../js/site.js"></script>
+<script type="module" src="page.js"></script>
+</body>
+</html>

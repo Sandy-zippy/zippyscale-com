@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="zs-gate" content="web">
+<title>ZippyScale | Growth agency in Vancouver, Canada</title>
+<meta name="description" content="A small team in Vancouver, Canada. We make the ads, the pages and the follow-up that turn the right strangers into booked calls.">
+<link rel="icon" href="img/favicon-64.png">
+<link rel="preload" href="fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-mono-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="ZippyScale home"><img class="on-light" src="img/logo-light.png" alt="ZippyScale" width="278" height="79"><img class="on-dark" src="img/logo-dark.png" alt="" width="1362" height="384"></a>
+  <nav aria-label="Main">
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#results">Results</a></li>
+      <li><a href="#faq">Questions</a></li>
+      <li><a class="cta" href="mailto:sandy@zippyscale.com">Email us</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="top">
+<!-- ============ HERO: one line from a stranger to a booked call (3D, scroll-driven) ============ -->
+<section id="hero" aria-label="From a stranger to a booked call">
+  <div class="stick">
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="hero-copy" id="heroCopy">
+      <h1>From a stranger&rsquo;s question to a call on your calendar.</h1>
+      <p>For service businesses and founders, in any industry. You&rsquo;re good at the work; we get the right people to find you, trust you and book. A small team in Vancouver runs every step in between.</p>
+      <div class="row"><a class="btn" href="mailto:sandy@zippyscale.com">Email us what you sell</a><span class="hint" id="hint">Scroll to walk the line</span></div>
+    </div>
+    <div class="stop" id="stop" aria-live="polite">
+      <p class="stop-svc" id="stopSvc"></p>
+      <h2 class="stop-t" id="stopT"></h2>
+      <p class="stop-p" id="stopP"></p>
+    </div>
+    <ol class="ticks" id="ticks" aria-hidden="true"></ol>
+  </div>
+  <noscript><style>#hero{height:auto}</style></noscript>
+</section>
+
+<!-- ============ WORK (ref: basement.studio featured projects) ============ -->
+<section id="work" class="dark">
+  <div class="wrap work-head">
+    <h2>Work we made for people with the same worry you have: will the right ones find us?</h2>
+    <p>We work across industries. A startup with a product to launch, a design studio, a builder, a clinic: different buyers, the same job of turning strangers into calls.</p>
+  </div>
+  <div class="wrap">
+    <article class="proj wide">
+      <figure class="proj-pic pic-el">
+        <div class="browser shot-desk"><div class="bar3"><i></i><i></i><i></i></div><img src="img/pet-lp-desk.webp" alt="Screenshot of the pet robot pre-order page on desktop: you leave, they wonder if you're coming back, with a claim your spot button" width="1440" height="900" loading="lazy"></div>
+        <div class="shot-phone"><img src="img/pet-lp-app.webp" alt="Screenshot of the same pre-order page on a phone, showing the app section" width="739" height="1600" loading="lazy"></div>
+      </figure>
+      <div class="proj-txt">
+        <h3>Pet robot startup</h3>
+        <p>A pre-order page for a home robot that keeps dogs company. Owners decide with their heart first, so the page opens on how leaving feels and keeps one button in view.</p>
+        <ul class="tags"><li>Landing page</li><li>Pre-order flow</li><li>Desktop and phone</li></ul>
+      </div>
+    </article>
+    <div class="trio">
+      <article class="proj card">
+        <figure class="proj-pic slab s-cloud"><div class="screen"><img src="img/interior-lp.webp" alt="Screenshot of the interior design studio's landing page on a phone: a dark living room, then the line intentional interiors, designed to feel, built to last" width="1080" height="1300" loading="lazy"></div></figure>
+        <div class="proj-txt">
+          <h3>Interior design studio</h3>
+          <p>A quiet page for a studio whose rooms sell themselves. Big rooms, few words, one clear way to ask about a project.</p>
+          <ul class="tags"><li>Landing page</li><li>Brand type</li></ul>
+        </div>
+      </article>
+      <article class="proj card">
+        <figure class="proj-pic slab s-aqua"><div class="screen"><img src="img/builder-lp.webp" alt="Screenshot of the home builder's landing page on a phone: we don't just build homes, we build legacies, with a book a free strategy call button" width="1080" height="1440" loading="lazy"></div></figure>
+        <div class="proj-txt">
+          <h3>Home builder</h3>
+          <p>A page for a builder who does construction and interiors under one roof. It answers the owner&rsquo;s first worry, surprises and delays, then offers a call or a cost guide.</p>
+          <ul class="tags"><li>Landing page</li><li>Lead offer</li></ul>
+        </div>
+      </article>
+      <article class="proj card">
+        <figure class="proj-pic slab s-lime"><div class="screen"><img src="img/dental.webp" alt="Screenshot of the dental clinic's landing page on a phone, with an appointment button and service tiles for restorative, preventive and orthodontic care" width="1080" height="1920" loading="lazy"></div></figure>
+        <div class="proj-txt">
+          <h3>Dental clinic</h3>
+          <p>A landing page with one job: get a family to pick a time. Every tile answers the question a parent is already asking.</p>
+          <ul class="tags"><li>Landing page</li><li>Google ads</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES (ref: relevanceai.com platform bento) ============ -->
+<section id="services">
+  <div class="wrap svc-head">
+    <h2>Eight crafts, run by one team, so nothing gets lost between them.</h2>
+    <p>Clinics, studios, builders, realtors, founders: we work across industries. Most hire one person for ads, another for the site and nobody for the follow-up. The gaps are where good leads go quiet.</p>
+  </div>
+  <div class="wrap">
+    <div class="bento">
+
+      <!-- 1 AEO -->
+      <article class="tile t-aeo" id="aeo">
+        <header><h3>AEO ranking</h3><p>When someone asks an AI who to call, your name should be in the answer.</p></header>
+        <div class="art art-aeo">
+          <div class="check" role="table" aria-label="Example weekly AI answer check">
+            <div class="ck-h" role="row"><span role="columnheader">What buyers ask</span><span role="columnheader">Are you named?</span></div>
+            <div class="ck-r" role="row"><p role="cell"><small>Interior studio</small>best interior designer for a small condo</p><span class="ais" role="cell"><b class="y">ChatGPT</b><b class="y">Gemini</b><b>Perplexity</b></span></div>
+            <div class="ck-r" role="row"><p role="cell"><small>Commercial realtor</small>who can help me lease a first office</p><span class="ais" role="cell"><b class="y">ChatGPT</b><b>Gemini</b><b class="y">Perplexity</b></span></div>
+            <div class="ck-r" role="row"><p role="cell"><small>Clinic</small>physio with evening appointments near me</p><span class="ais" role="cell"><b>ChatGPT</b><b class="y">Gemini</b><b class="y">Perplexity</b></span></div>
+          </div>
+          <p class="note">Example report. Every week we ask the AI tools what your buyers ask, see who gets named, then shape your site, listings and mentions until it is you.</p>
+        </div>
+      </article>
+
+      <!-- 2 Website and branding -->
+      <article class="tile t-web" id="websites">
+        <header><h3>Website and branding</h3><p>A site that looks as good as your work, so people trust you before they call.</p></header>
+        <div class="art art-web">
+          <div class="browser"><div class="bar3"><i></i><i></i><i></i></div><img src="img/founder-site.webp" alt="A founder's brand site: dark page with large white type and a green highlight, how operators are shipping AI agents" width="1440" height="575" loading="lazy"></div>
+          <div class="swatch"><span style="background:#0d1210"></span><span style="background:#1fe39a"></span><span style="background:#eef1ee"></span><em>A founder&rsquo;s brand site</em></div>
+        </div>
+      </article>
+
+      <!-- 3 Landing pages -->
+      <article class="tile t-lp" id="landing-pages">
+        <header><h3>Landing pages</h3><p>One page, one job: the ad&rsquo;s promise, kept, and a button worth pressing.</p></header>
+        <div class="art art-lp">
+          <div class="browser lp-desk"><div class="bar3"><i></i><i></i><i></i></div><img src="img/realtor-ai.webp" alt="Landing page for an AI tool for realtors: get more qualified clients, with a book a demo button" width="1080" height="800" loading="lazy"></div>
+          <div class="lp-phone"><img src="img/pet-lp-open.webp" alt="A second page for the pet robot startup on a phone, with a name and email form" width="739" height="1600" loading="lazy"></div>
+          <p class="cap">AI tool for realtors. Pet robot startup.</p>
+        </div>
+      </article>
+
+      <!-- 4 Creatives -->
+      <article class="tile t-cre" id="creatives">
+        <header><h3>Creatives for ads</h3><p>One idea, made in the angles your buyers actually stop for.</p></header>
+        <div class="art art-cre">
+          <img class="c1" src="img/ad-coach-a.webp" alt="Sample ad for a business coach: still waiting on referrals to fill your calendar? Stop waiting." width="720" height="900" loading="lazy">
+          <img class="c2" src="img/ad-coach-f.webp" alt="Sample ad for a mindset coach: know what to do, but still don't do it? Let's fix that." width="720" height="900" loading="lazy">
+          <p class="cap">Sample ads for coaches. Each one names a worry the buyer already has.</p>
+        </div>
+      </article>
+
+      <!-- 5 Google ads -->
+      <article class="tile t-gad" id="google-ads">
+        <header><h3>Google ads</h3><p>Show up for what people type when they&rsquo;re ready, and cut what wastes money.</p></header>
+        <div class="art art-gad">
+          <div class="terms" role="table" aria-label="Real search terms from a live account">
+            <div class="th" role="row"><span role="columnheader">Search term</span><span role="columnheader">Match</span></div>
+            <div role="row"><span role="cell">dental clinic construction</span><span class="m ex" role="cell">Exact</span></div>
+            <div role="row"><span role="cell">can i open my own physiotherapy clinic</span><span class="m" role="cell">Phrase</span></div>
+            <div role="row"><span role="cell">clinic interior designer near me</span><span class="m" role="cell">Phrase</span></div>
+            <div role="row"><span role="cell">pharmacy millwork</span><span class="m" role="cell">Phrase</span></div>
+            <div role="row"><span role="cell">medical office renovation</span><span class="m ex" role="cell">Exact</span></div>
+          </div>
+          <p class="cap">Healthcare construction client, BC. Real terms from one month, metrics hidden.</p>
+        </div>
+      </article>
+
+      <!-- 6 Facebook ads -->
+      <article class="tile t-fb" id="facebook-ads">
+        <header><h3>Facebook ads</h3><p>Ads built around the moment your buyer already pictures, then judged by calls, not likes.</p></header>
+        <div class="art art-fb">
+          <div class="feed">
+            <div class="post-top"><span class="av"></span><span><b>Travel medication kits</b><small>Sponsored</small></span></div>
+            <img src="img/tk-forest.webp" alt="Facebook ad: a hiker in a forest holding an orange medication kit, headline be prepared for every adventure" width="1080" height="1350" loading="lazy">
+            <div class="post-cta"><span>Kits covered by insurance</span><span class="pill">Learn more</span></div>
+          </div>
+          <ul class="watch">
+            <li><b>What we watch</b></li>
+            <li>Does the first second stop the thumb?</li>
+            <li>Do the clicks turn into calls?</li>
+            <li>What does each call cost this week?</li>
+          </ul>
+          <p class="cap">Travel medication kits, Canada.</p>
+        </div>
+      </article>
+
+      <!-- 7 AI automations -->
+      <article class="tile t-auto" id="ai-automations">
+        <header><h3>AI automations</h3><p>The follow-up nobody has time for, done the moment a lead arrives.</p></header>
+        <div class="art art-auto" id="flow">
+          <svg class="wires" aria-hidden="true"></svg>
+          <div class="node n1"><b>New enquiry</b><small>web form</small></div>
+          <div class="node n2 ai"><b>AI reads it</b><small>sorts by clinic type</small></div>
+          <div class="node n3 gate"><b>No consent?</b><small>skip, never email</small></div>
+          <div class="node n4"><b>Opt-in email</b><small>personal, sent now</small></div>
+          <div class="node n5 ok"><b>Call booked</b><small>confirmation sent</small></div>
+          <div class="node n6"><b>Reminders</b><small>day before, hour before</small></div>
+          <div class="node n7"><b>No-show?</b><small>kind note to rebook</small></div>
+          <span class="token" id="token" aria-hidden="true"></span>
+          <p class="cap">Running now on the lead board of a healthcare construction client, BC.</p>
+        </div>
+      </article>
+
+      <!-- 8 Social media -->
+      <article class="tile t-soc" id="social-media">
+        <header><h3>Social media</h3><p>Carousels that teach something real, so people save them and come back when they&rsquo;re ready.</p></header>
+        <div class="art art-soc">
+          <img src="img/tks-unexpected.webp" alt="Carousel slide: designed for the unexpected, backcountry trips and remote work" width="1080" height="1350" loading="lazy">
+          <img src="img/tks-prescribed.webp" alt="Carousel slide: antibiotics, prescribed with purpose" width="1080" height="1350" loading="lazy">
+          <img src="img/tks-gap.webp" alt="Carousel slide: made for a gap in the system" width="1080" height="1350" loading="lazy">
+          <p class="cap">Travel medication kits, Canada. One Instagram carousel.</p>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTS (ref: commonthreadco.com metric cards) ============ -->
+<section id="results">
+  <div class="wrap">
+    <div class="res-head">
+      <h2 class="res-h">The numbers we can put our name to.</h2>
+      <p>Three results from real accounts, each with the client it came from.</p>
+    </div>
+    <div class="res">
+      <article class="rc rc-calls">
+        <canvas id="dots" width="600" height="420" aria-hidden="true"></canvas>
+        <div class="rc-txt"><p class="big">912</p><p>sales calls booked for a real estate coaching company in Vancouver.</p></div>
+      </article>
+      <article class="rc rc-cost">
+        <div class="bars" aria-hidden="true"><div class="b b1"><span>$250</span></div><div class="b b2"><span>$70</span></div></div>
+        <div class="rc-txt"><p class="big">$250 to $70</p><p>cost per sales call, for the same coaching company.</p></div>
+      </article>
+      <article class="rc rc-lead">
+        <div class="lead" aria-hidden="true">
+          <div class="lr"><span class="dotl"></span><span><b>New lead</b><small>Commercial property enquiry</small></span></div>
+          <div class="lr dim"><span class="dotl"></span><span><b>New lead</b><small>Commercial property enquiry</small></span></div>
+          <div class="lr dim2"><span class="dotl"></span><span><b>New lead</b><small>Commercial property enquiry</small></span></div>
+        </div>
+        <div class="rc-txt"><p class="big">$25</p><p>a lead for a commercial realtor.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW WE WORK (ref: linear.app shared-foundation flow) ============ -->
+<section id="how">
+  <div class="wrap">
+    <div class="how-head">
+      <h2>How working with us feels.</h2>
+      <p>You talk to people who know your account, and every week you hear what changed and why.</p>
+    </div>
+    <div class="flowmap">
+      <div class="stages">
+        <div class="stage"><b>Listen</b></div>
+        <div class="stage"><b>Map the line</b></div>
+        <div class="stage"><b>Make</b></div>
+        <div class="stage"><b>Run and report</b></div>
+      </div>
+      <svg class="bus" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M125 0 V30 Q125 40 135 40 H865 Q875 40 875 30 V0"/><path d="M375 0 V40"/><path d="M625 0 V40"/><path d="M500 40 V70"/>
+      </svg>
+      <div class="panels">
+        <article class="pn">
+          <div class="frag notes">
+            <p class="fh">Our first call</p>
+            <ul><li>What you sell, in your words</li><li>Who buys it, and what they worry about</li><li>What a good month looks like</li><li>What you&rsquo;ve tried, and what it cost you</li></ul>
+          </div>
+          <h3>We listen first.</h3>
+          <p>Before any ad, we learn who your best customers are and what made them say yes.</p>
+        </article>
+        <article class="pn">
+          <div class="frag map">
+            <p class="fh">Your line</p>
+            <div class="chips"><span class="on">AI answer</span><span class="on">Search ad</span><span>Social</span><span class="on">Landing page</span><span class="on">Instant reply</span><span class="on cal">Booked call</span></div>
+          </div>
+          <h3>We map what&rsquo;s missing.</h3>
+          <p>You only pay for the pieces your line needs. If your site already works, we leave it alone.</p>
+        </article>
+        <article class="pn">
+          <div class="frag make">
+            <p class="fh">Drafts for you</p>
+            <div class="drafts"><span style="background-image:url(img/ad-coach-h.webp)" role="img" aria-label="ad draft for a health coach"></span><span style="background-image:url(img/tk-mountain.webp)" role="img" aria-label="ad draft for travel medication kits"></span><span class="pg"><i></i><i></i><i></i></span></div>
+          </div>
+          <h3>We make it, you approve it.</h3>
+          <p>Nothing goes live in your name until you&rsquo;ve seen it and said yes.</p>
+        </article>
+        <article class="pn">
+          <div class="frag msg">
+            <p class="fh">Friday note</p>
+            <p class="bubble">Paused the ad that got clicks but no calls. Moved its budget to the one that books. New page headline goes live Monday.</p>
+          </div>
+          <h3>We run it and tell you why.</h3>
+          <p>A short note every week in plain words: what worked, what we cut, what&rsquo;s next.</p>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ (ref: riseatseven.com AI SEO FAQ) ============ -->
+<section id="faq">
+  <div class="wrap faq">
+    <h2>Questions people ask before they email us.</h2>
+    <div class="qs">
+      <details open><summary>What does it cost?</summary><div class="ans"><p>It depends on how many pieces of the line you need. Tell us what you sell and we&rsquo;ll send back a plan with a price on it, so you can decide with real numbers in front of you.</p></div></details>
+      <details><summary>Do you work with my kind of business?</summary><div class="ans"><p>Very likely. We work across industries: clinics, interior studios, home builders, realtors, coaches and founders launching a product. The line from a stranger to a booked call is the same; the words, the pictures and the buyers change.</p></div></details>
+      <details><summary>Do I need all eight services?</summary><div class="ans"><p>Almost nobody does. We look at what you already have, keep what works and only build what&rsquo;s missing between a stranger and a booked call.</p></div></details>
+      <details><summary>Who will I actually work with?</summary><div class="ans"><p>A small team that knows your account. You&rsquo;ll always know who is working on it and what they did this week. No tickets, no handoffs to people you&rsquo;ve never met.</p></div></details>
+      <details><summary>What is AEO, and is it the same as SEO?</summary><div class="ans"><p>AEO means answer engine optimisation: making sure AI assistants like ChatGPT, Gemini and Google&rsquo;s AI answers can find you and name you. It builds on SEO, but it also depends on reviews, listings and what other sites say about you.</p></div></details>
+      <details><summary>Who owns the ad accounts, the pages and the site?</summary><div class="ans"><p>You do. Everything is set up in your name, and if we ever stop working together, it all stays with you.</p></div></details>
+      <details><summary>Can you promise results?</summary><div class="ans"><p>No honest agency can. What we promise is that you&rsquo;ll see what&rsquo;s working every week, and that we&rsquo;ll change what isn&rsquo;t before it costs you more.</p></div></details>
+      <details><summary>Do you only work with businesses in Vancouver?</summary><div class="ans"><p>We&rsquo;re based in Vancouver, Canada, and we work with businesses well beyond it. Some of the work on this page was made for clients in other countries.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT (ref: basement.studio contact + footer) ============ -->
+<section id="contact">
+  <div class="wrap">
+    <h2>Tell us what you sell.</h2>
+    <p class="ct-p">We&rsquo;ll write back with how we would get it in front of the right people, and what we&rsquo;d try first.</p>
+    <a class="mail" href="mailto:sandy@zippyscale.com">sandy@zippyscale.com</a>
+    <a class="btn dark" href="mailto:sandy@zippyscale.com">Email us</a>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img class="wordmark" src="img/logo-dark.png" alt="ZippyScale" width="1362" height="384" loading="lazy">
+        <p>Ads, pages and follow-up for service businesses and founders, across industries.</p>
+        <p class="foot-place">Vancouver, Canada</p>
+      </div>
+      <nav class="foot-col" aria-label="Sections">
+        <p class="foot-h">Sections</p>
+        <ul><li><a href="#work">Work</a></li><li><a href="#services">Services</a></li><li><a href="#results">Results</a></li><li><a href="#how">How we work</a></li><li><a href="#faq">Questions</a></li><li><a href="#contact">Contact</a></li></ul>
+      </nav>
+      <nav class="foot-col" aria-label="Services">
+        <p class="foot-h">Services</p>
+        <ul class="two"><li><a href="#aeo">AEO ranking</a></li><li><a href="#websites">Website and branding</a></li><li><a href="#landing-pages">Landing pages</a></li><li><a href="#creatives">Creatives for ads</a></li><li><a href="#google-ads">Google ads</a></li><li><a href="#facebook-ads">Facebook ads</a></li><li><a href="#ai-automations">AI automations</a></li><li><a href="#social-media">Social media</a></li></ul>
+      </nav>
+    </div>
+    <div class="foot-row"><span>ZippyScale, Vancouver, Canada</span><a href="mailto:sandy@zippyscale.com">sandy@zippyscale.com</a><a href="privacy.html">Privacy</a></div>
+  </div>
+</footer>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>

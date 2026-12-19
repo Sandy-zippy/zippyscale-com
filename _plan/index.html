@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZippyScale site v2 plan</title>
+<meta name="claude:search" content="A one-page visual plan for rebuilding an agency website: four stages from brand to build to judging, the agents that run each part, a sitemap of every page with its sections, and the one decision the owner makes. Aqua, cream and electric blue bands with bold sans type, like a project roadmap poster.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+:root{--aqua:#85CED1;--cloud:#F0EEE9;--blue:#2F5BFF;--lime:#D6E164;--jet:#0A0A0A;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cloud);color:var(--jet);font:17px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:0 auto;padding:0 24px}
+h1,h2,h3{margin:0;letter-spacing:-.03em;line-height:1.05}
+h1{font-size:clamp(40px,6vw,76px);font-weight:600}
+h2{font-size:clamp(30px,4vw,48px);font-weight:600}
+h3{font-size:22px;font-weight:600}
+p{margin:0}
+.m{font:500 13px "IBM Plex Mono",monospace}
+.hand{font-family:"Permanent Marker",cursive;font-size:24px;line-height:1.1}
+section{padding:72px 0}
+.top{background:var(--aqua);padding:56px 0 64px}
+.top .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:48px;align-items:center}
+.top p.l{font-size:21px;margin-top:22px;max-width:40ch}
+.ask{margin-top:28px;display:inline-flex;gap:12px;align-items:center;background:var(--cloud);border:2px solid var(--jet);border-radius:99px;padding:12px 20px;font-weight:600}
+.ask i{width:12px;height:12px;border-radius:50%;background:var(--lime);border:2px solid var(--jet)}
+/* stage track */
+.track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border:2px solid var(--jet);border-radius:18px;overflow:hidden;background:var(--cloud)}
+.st{padding:20px 18px 22px;border-left:2px solid var(--jet);display:flex;flex-direction:column;gap:10px}
+.st:first-child{border-left:0}
+.st b{font-size:20px;letter-spacing:-.02em}
+.st.you{background:var(--lime)}
+.st small{font-size:14px;line-height:1.4}
+.st .n{font:500 13px "IBM Plex Mono",monospace}
+.why{background:var(--jet);color:var(--cloud)}
+.why .rows{margin-top:32px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.why .r{border:1.5px solid var(--cloud);border-radius:14px;padding:16px}
+.why .r b{display:block;font-size:17px;margin-bottom:6px}
+.why .r span{font-size:14px;opacity:.9}
+.why .r em{display:block;margin-top:12px;font-style:normal;color:var(--lime);font-size:14px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:end;margin-bottom:36px}
+.head p{font-size:19px}
+/* brand directions */
+.dirs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.dir{border:2px solid var(--jet);border-radius:16px;overflow:hidden;background:#fff}
+.dir .sw{height:150px;display:grid;grid-template-columns:5fr 3fr 1fr 1fr}
+.dir .sw div{border-right:1px solid var(--jet)}
+.dir .t{padding:16px}
+.dir .t p{font-size:15px;margin-top:6px}
+/* agents */
+.agents{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ag{background:var(--aqua);border:2px solid var(--jet);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.ag.b{background:var(--blue);color:var(--cloud);border-color:var(--jet)}
+.ag p{font-size:15px}
+.ag .m{opacity:.85}
+/* sitemap */
+.map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pg{border:2px solid var(--jet);border-radius:14px;background:#fff;padding:16px;display:flex;flex-direction:column;gap:10px}
+.pg.home{grid-column:span 2;background:var(--lime)}
+.pg ol{margin:0;padding:0 0 0 18px;font-size:14px;line-height:1.5}
+.sec-blue{background:var(--blue);color:var(--cloud)}
+.sec-aqua{background:var(--aqua)}
+/* service page anatomy */
+.anat{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.an{background:var(--cloud);color:var(--jet);border-radius:12px;padding:12px;font-size:14px;font-weight:600;line-height:1.3;min-height:120px;display:flex;flex-direction:column;justify-content:space-between}
+.an .m{font-weight:500}
+.fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fxc{border:2px solid var(--jet);border-radius:14px;padding:16px;background:var(--cloud)}
+.fxc b{display:block;margin-bottom:4px}
+.fxc p{font-size:15px}
+.no{background:var(--jet);color:var(--cloud)}
+.judge{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.jd{border:2px solid var(--jet);border-radius:14px;padding:18px;background:#fff}
+.jd .big{font:500 44px/1 "IBM Plex Mono",monospace;letter-spacing:-.04em;margin-bottom:8px}
+@media(max-width:960px){.top .grid,.head{grid-template-columns:1fr}.track,.agents,.map{grid-template-columns:1fr 1fr}.why .rows{grid-template-columns:1fr 1fr}.anat{grid-template-columns:repeat(4,minmax(0,1fr))}.dirs,.fx,.judge{grid-template-columns:1fr}.pg.home{grid-column:span 2}}
+@media(max-width:600px){.track,.agents,.map,.why .rows{grid-template-columns:1fr}.pg.home{grid-column:auto}.anat{grid-template-columns:1fr 1fr}.st{border-left:0;border-top:2px solid var(--jet)}.st:first-child{border-top:0}}
+</style></head>
+<body>
+<section class="top"><div class="w grid">
+  <div>
+    <h1>We scrap v1 and rebuild ZippyScale properly.</h1>
+    <p class="l">Brand first, then every page built section by section by its own agent, with real creatives and sharp copy. Nothing reaches you until it scores 9 out of 10.</p>
+    <div class="ask"><i></i>Your only job: pick 1 of 3 brand directions</div>
+  </div>
+  <div class="track">
+    <div class="st"><span class="n">Stage 1</span><b>Brand</b><small>Strategy, visual system, logo. 3 directions shown as real pages.</small></div>
+    <div class="st you"><span class="n">You</span><b>Pick one</b><small>One tap. Everything after builds on it.</small></div>
+    <div class="st"><span class="n">Stage 2 and 3</span><b>Build</b><small>Creatives, copy and one agent per page, all at once.</small></div>
+    <div class="st"><span class="n">Stage 4</span><b>Judge</b><small>Gate plus a fresh blind judge. 9+ or it goes back.</small></div>
+  </div>
+</div></section>
+
+<section class="why"><div class="w">
+  <h2>Why v1 failed.</h2>
+  <div class="rows">
+    <div class="r"><b>Watery effects</b><span>Ripples and lenses moving for no reason.</span><em>Fix: effects only where they explain something, and only when you act.</em></div>
+    <div class="r"><b>Thin sections</b><span>Heading, paragraph, chips, screenshot. Repeat.</span><em>Fix: 6 to 9 designed sections per page, each with a real job.</em></div>
+    <div class="r"><b>Weak creatives</b><span>One client's ads, logos blurred out.</span><em>Fix: one agent gathers every creative we have ever made.</em></div>
+    <div class="r"><b>No ZippyScale brand</b><span>A palette is not a brand.</span><em>Fix: strategy, visual system and logo before any page.</em></div>
+    <div class="r"><b>Below our client sites</b><span>Our own site should be our best work.</span><em>Fix: our Medico site is the floor, not the bar.</em></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="head"><h2>Stage 1: the brand, shown three ways.</h2><p>Court colours stay locked. What changes is how they are used: type, layout, picture style, motion and the mark. Each direction comes back as a real home hero, one service section and one social post.</p></div>
+  <div class="dirs">
+    <div class="dir"><div class="sw"><div style="background:#85CED1"></div><div style="background:#F0EEE9"></div><div style="background:#2F5BFF"></div><div style="background:#D6E164"></div></div><div class="t"><h3>The control room</h3><p>The site as a live dashboard of your growth machine. Real numbers, live ad previews, data type.</p></div></div>
+    <div class="dir"><div class="sw" style="grid-template-columns:2fr 5fr 2fr 1fr"><div style="background:#2F5BFF"></div><div style="background:#F0EEE9"></div><div style="background:#85CED1"></div><div style="background:#0A0A0A"></div></div><div class="t"><h3>The workshop</h3><p>Show the making: exploded builds, before and after, drafts on the bench. Craft over polish.</p></div></div>
+    <div class="dir"><div class="sw" style="grid-template-columns:3fr 3fr 3fr 1fr"><div style="background:#0A0A0A"></div><div style="background:#2F5BFF"></div><div style="background:#85CED1"></div><div style="background:#D6E164"></div></div><div class="t"><h3>The court</h3><p>Sport energy from the palette's own name: bold scores, results as wins, fast motion on scroll.</p></div></div>
+  </div>
+</div></section>
+
+<section class="sec-aqua"><div class="w">
+  <div class="head"><h2>The agents.</h2><p>Four start now and need nothing from you. The page builders start the moment you pick a direction.</p></div>
+  <div class="agents">
+    <div class="ag"><span class="m">Starts now</span><h3>Creatives librarian</h3><p>Collects every creative and site we have built: clinic ads and sites, our own agency ads, pet robot pages, realtor and coach video ads, social posts. Removes client logos and tags each one by service.</p></div>
+    <div class="ag"><span class="m">Starts now</span><h3>Copywriter</h3><p>Writes every page in the buyer's words with the copy skill. Uses only numbers we can source.</p></div>
+    <div class="ag"><span class="m">Starts now</span><h3>Benchmark scout</h3><p>Studies the best agency and studio sites and our own client sites, then writes the section patterns each service needs.</p></div>
+    <div class="ag"><span class="m">Starts now</span><h3>Brand designer</h3><p>Runs the brand strategy, visual system and logo skills, and builds the 3 directions for you.</p></div>
+    <div class="ag b"><span class="m">After your pick</span><h3>Home page</h3><p>Hero, proof, all 8 services, process, work, FAQ.</p></div>
+    <div class="ag b"><span class="m">After your pick</span><h3>Service pages</h3><p>Two agents, four pages each, one section at a time.</p></div>
+    <div class="ag b"><span class="m">After your pick</span><h3>Work and case pages</h3><p>Client work index and one page per case.</p></div>
+    <div class="ag b"><span class="m">After your pick</span><h3>Motion director</h3><p>Picks the one effect each section earns, then checks it on every page.</p></div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="head"><h2>Every page, and what is on it.</h2><p>15 pages. The realtor program page stays as it is.</p></div>
+  <div class="map">
+    <div class="pg home"><h3>Home</h3><ol><li>Hero: the whole machine running, live</li><li>Proof strip with sourced results</li><li>The 8 services, each with a live mini demo</li><li>How we work, as a timeline</li><li>Real work wall from the creatives library</li><li>Case study highlights</li><li>Who it is for</li><li>FAQ</li><li>Contact</li></ol></div>
+    <div class="pg"><h3>AEO ranking</h3><ol><li>An AI answer that names you</li><li>Why buyers ask AI first</li><li>What we do</li><li>Monthly check</li><li>FAQ</li></ol></div>
+    <div class="pg"><h3>Websites and branding</h3><ol><li>A brand being built</li><li>Brand system</li><li>Site builds gallery</li><li>Process</li><li>FAQ</li></ol></div>
+    <div class="pg"><h3>Landing pages</h3><ol><li>Ad to page, side by side</li><li>Anatomy of a page</li><li>Pages we built</li><li>Tracking</li><li>FAQ</li></ol></div>
+    <div class="pg"><h3>Creatives for ads</h3><ol><li>Creative wall</li><li>One idea per ad</li><li>Sizes and formats</li><li>How we test</li><li>FAQ</li></ol></div>
+    <div class="pg"><h3>Google ads</h3><ol><li>Search to call</li><li>Search terms we cut</li><li>Campaign structure</li><li>Weekly read</li><li>FAQ</li></ol></div>
+    <div class="pg"><h3>Facebook ads</h3><ol><li>Ads running in a feed</li><li>Creative is the targeting</li><li>Lead results back to Meta</li><li>Weekly read</li><li>FAQ</li></ol></div>
+    <div class="pg"><h3>AI automations</h3><ol><li>A lead followed live</li><li>What gets automated</li><li>AI call answering</li><li>Tools we connect</li><li>FAQ</li></ol></div>
+    <div class="pg"><h3>Social media</h3><ol><li>Profile, before and after</li><li>Reels and carousels</li><li>Monthly plan</li><li>Captions</li><li>FAQ</li></ol></div>
+    <div class="pg"><h3>Client work</h3><ol><li>Filter by service</li><li>All cases</li><li>Results</li></ol></div>
+    <div class="pg"><h3>Case pages</h3><ol><li>Clinic builder</li><li>Pet robot startup</li><li>2 real estate coaches</li><li>Commercial realtor</li></ol></div>
+    <div class="pg"><h3>Contact</h3><ol><li>What to send</li><li>What happens next</li><li>Email</li></ol></div>
+  </div>
+</div></section>
+
+<section class="sec-blue"><div class="w">
+  <div class="head"><h2>How every service page is built.</h2><p>Same spine, different picture. Each section must show the service working, not describe it.</p></div>
+  <div class="anat">
+    <div class="an"><span class="m">1</span>Hero with the service working</div>
+    <div class="an"><span class="m">2</span>The buyer's problem, in their words</div>
+    <div class="an"><span class="m">3</span>What you get, with real examples</div>
+    <div class="an"><span class="m">4</span>Real work gallery</div>
+    <div class="an"><span class="m">5</span>Process timeline</div>
+    <div class="an"><span class="m">6</span>Proof with sources</div>
+    <div class="an"><span class="m">7</span>FAQ</div>
+    <div class="an"><span class="m">8</span>Contact</div>
+  </div>
+</div></section>
+
+<section><div class="w">
+  <div class="head"><h2>Effects that explain, not decorate.</h2><p>No movement while you are reading. Each effect answers something you do: scrolling or pointing.</p></div>
+  <div class="fx">
+    <div class="fxc"><b>Exploded view</b><p>A website or landing page comes apart into its layers as you scroll, then snaps back.</p></div>
+    <div class="fxc"><b>Shatter to assemble</b><p>A creative wall builds itself from pieces when it comes into view, once.</p></div>
+    <div class="fxc"><b>Sheet city</b><p>The client work grid rises out of the page like buildings.</p></div>
+    <div class="fxc"><b>Cube turn</b><p>The ad turns to show the landing page behind it: one idea, two faces.</p></div>
+    <div class="fxc"><b>Glass lens</b><p>Point at a screenshot to read its details up close.</p></div>
+    <div class="fxc"><b>Droste</b><p>Our site shown inside our site, once, in the AEO answer.</p></div>
+  </div>
+</div></section>
+
+<section class="no"><div class="w">
+  <div class="head"><h2>Nothing reaches you below 9.</h2><p>Each page is checked by the site gate, then scored by a fresh judge who never saw it being built. Under 9, it goes back to its agent.</p></div>
+  <div class="judge">
+    <div class="jd" style="color:var(--jet)"><div class="big">9+</div>Blind judge score per page, against our best client site</div>
+    <div class="jd" style="color:var(--jet)"><div class="big">0</div>Gate failures: overflow, covered text, repeated media, unsourced claims</div>
+    <div class="jd" style="color:var(--jet)"><div class="big">3</div>Screens checked per page: phone, tablet, desktop</div>
+  </div>
+</div></section>
+</body></html>
