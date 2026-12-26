@@ -79,3 +79,5 @@ main section{position:relative;overflow-x:clip}main section>a{display:block;colo
 /* paper words on electric are big and bold, so they read easily */
 .flm .ro .why{font-weight:700;font-size:clamp(19px,1.45vw,28px);line-height:1.4}.fl span,.l2 small{font-size:clamp(19px,1.4vw,24px)}.fl small{font-size:19px;font-weight:700;margin-top:4px}.l2 small{font-weight:700}
 @media(max-width:599px){.hr:not(:has(.c)) .tl.g{grid-column:auto}.hr:not(:has(.c)) .tl.g i{aspect-ratio:.64}}
+@media(min-width:600px) and (max-width:959px){.fw.n4{grid-template-columns:repeat(4,1fr)}.fw.n4 .fl,.fw.n4 .fl:nth-child(-n+2){grid-column:auto}.fw.n4 .fl:nth-child(-n+2) video{aspect-ratio:9/16;object-position:50% 50%}}
+@media(max-width:599px){.fw.n4 .fl:last-child{grid-column:span 3}.fw.n4 .fl:last-child video{aspect-ratio:9/16;object-position:50% 50%}}
