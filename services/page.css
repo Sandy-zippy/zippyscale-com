@@ -749,3 +749,8 @@ img.zm:active,video.zm:active{scale:.97}
 @media(min-width:901px){.c2 .note,.c4 .note,.c6 .note,.c8 .note{bottom:0;left:var(--g);right:auto;rotate:0deg;border-radius:10px 10px 0 0;padding:10px 18px}
 }
 .hd p,.top p,.bh p{text-wrap:balance}
+@media(min-width:901px){.c7 .hd{max-width:none;width:39vw}
+.c7 .hd h2{max-width:34vw}
+.c7 .hd .lead{max-width:27vw}
+}
+.ty3 button:last-child video{object-position:55% 50%}
