@@ -754,3 +754,6 @@ img.zm:active,video.zm:active{scale:.97}
 .c7 .hd .lead{max-width:27vw}
 }
 .ty3 button:last-child video{object-position:55% 50%}
+@media(min-width:901px){.mix .t{min-height:2.6em;display:flex;align-items:flex-end}
+}
+.hd .hn{text-wrap:wrap}
