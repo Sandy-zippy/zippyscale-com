@@ -70,6 +70,12 @@ dispatchEvent(new Event('scroll'));
 // phone menu
 {const h=$('#hd'),b=$('.mb');if(b){const t=o=>{h.classList.toggle('o',o);b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu';document.documentElement.style.overflow=o?'hidden':''};b.onclick=()=>t(!h.classList.contains('o'));$$('nav a',h).forEach(a=>a.addEventListener('click',()=>t(false)));addEventListener('keydown',e=>{if(e.key=='Escape'&&h.classList.contains('o')){t(false);b.focus()}});matchMedia('(min-width:901px)').addEventListener('change',()=>t(false))}}
 
+// the movie: quiet until you ask for sound
+{const w=$('#mv'),v=$('video',w),b=$('#mvb'),mq=matchMedia('(max-width:760px) and (max-aspect-ratio:1/1)');let snd=0,ok=0,alt=0;const set=()=>{const p=mq.matches?'movie-p':'movie',t=v.currentTime||0,was=ok&&!v.paused;v.poster='i/'+p+'.webp';if(ok){v.src=(hv&&!alt?'h/':'i/')+p+'.mp4';if(t)v.addEventListener('loadedmetadata',()=>v.currentTime=t,{once:true});if(was)v.play().catch(()=>ui())}};
+ set();mq.addEventListener('change',set);new IntersectionObserver(([e],o)=>{if(e.isIntersecting&&!ok){ok=1;set();o.disconnect()}},{root:document,rootMargin:'600px 0px'}).observe(w);
+ v.addEventListener('error',()=>{if(!alt&&v.src){alt=1;set();if(!still)v.play().catch(()=>{})}});const ui=()=>{w.classList.toggle('on',!!snd);w.classList.toggle('ps',v.paused);b.textContent=!snd?'Play With Sound':v.ended?'Watch It Again':v.paused?'Keep Playing':'Pause'};
+ new IntersectionObserver(([e])=>{if(!e.isIntersecting)v.pause();else if(!still&&!snd)go(v)},{threshold:.3}).observe(w);
+ b.onclick=w.onclick=()=>{if(!ok){ok=1;set()}if(!snd){snd=1;v.muted=false;v.loop=false;v.currentTime=0;v.play().catch(()=>{})}else if(v.paused){if(v.ended)v.currentTime=0;v.play().catch(()=>{})}else v.pause();ui()};['play','pause','ended'].forEach(k=>v.addEventListener(k,ui))}
 
 // after you hit send: one, two, three, four, by itself, round and round while you can see it
 {const L=$$('#nx4>li'),T=[5200,5200,5200,5200];let k=-1,tm,vis=new Set;if(still)L.forEach(l=>l.classList.add('go'));else{const next=()=>{clearTimeout(tm);if(!vis.size)return;let i=k;do i=(i+1)%4;while(!vis.has(i));L.forEach((l,n)=>l.classList.toggle('go',n==i));if(i==k){L[i].classList.remove('go');L[i].offsetWidth;L[i].classList.add('go')}k=i;tm=setTimeout(next,T[i])};
