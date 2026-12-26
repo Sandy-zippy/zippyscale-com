@@ -1,13 +1,6 @@
-// the jar: one word lands every second; its plain-English line lights up with it
-{const v=$('#jv'),L=$$('#jl li'),S=.8,O=.62;let cur=-1,man=0,done=0;
- const on=i=>{if(i==cur)return;cur=i;L.forEach((l,k)=>{l.classList.toggle('on',k==i);if(k<=i)l.classList.add('seen')})};
- const all=()=>L.forEach(l=>l.classList.add('seen'));
- if(still){v.preload='auto';v.addEventListener('loadeddata',()=>v.currentTime=Math.max(0,v.duration-.05),{once:true});all()}
- else{const tick=()=>{if(!man&&!v.paused){const i=Math.min(5,Math.floor((v.currentTime-O)/S));if(i>=0)on(i)}if(man&&v.currentTime>=man){v.pause();man=0}if(!v.paused)requestAnimationFrame(tick)};
- v.addEventListener('play',tick);v.addEventListener('ended',()=>{done=1;all()});
- new IntersectionObserver(([e],o)=>{if(e.isIntersecting){v.preload='auto';o.disconnect()}},{root:document,rootMargin:'900px 0px'}).observe(v);
- new IntersectionObserver(([e])=>{if(e.isIntersecting){if(!done&&!man)v.play().catch(()=>{})}else v.pause()},{threshold:.3}).observe(v)}
- L.forEach((l,i)=>$('button',l).addEventListener('click',()=>{done=1;all();on(i);if(still)return;const r=v.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)scrollTo({top:scrollY+r.top-10,behavior:'smooth'});man=Math.min(v.duration||99,i*S+.85);v.currentTime=i*S+.1;v.play().catch(()=>{})}))}
+// real ads drift past the page they lead to; a second copy of each row closes the loop
+{const p=$('#pa');if(!still)$$('.ac',p).forEach(a=>{const d=a.firstElementChild;[...d.children].forEach(x=>{const c=x.cloneNode();c.alt='';c.setAttribute('aria-hidden','true');d.append(c)});a.classList.add('two')});
+ new IntersectionObserver(([e])=>p.classList.toggle('off',!e.isIntersecting)).observe(p)}
 
 // the launch film: the part on screen lights up beside it; tap a part to jump there
 {const v=$('#lf'),L=$$('#rc li');let cur=-1;const B=L.map(l=>{const b=$('button',l);return[b,+b.dataset.a,+b.dataset.b,l]});
