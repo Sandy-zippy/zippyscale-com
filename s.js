@@ -27,10 +27,10 @@ let ly=0;addEventListener('scroll',()=>{const y=scrollY,h=$('#hd');h.classList.t
 function reel(vs,bs,cs,go){let cur=-1,seen=0;const show=(i,user)=>{const first=cur<0;if(cur>=0&&cur!=i){const o=vs[cur];o.classList.remove('on');setTimeout(()=>o.classList.contains('on')||o.pause(),460)}cur=i;const v=vs[i];bs.forEach((b,k)=>{b.classList.toggle('on',k==i);b.style.setProperty('--p',0)});cs&&cs.forEach((c,k)=>c.classList.toggle('on',k==i));v.classList.add('on');go&&go(i);
  if(!first||still)put(v);v.preload='auto';const n=vs[(i+1)%vs.length];if(seen){put(n);n.preload='auto'}if(still){v.addEventListener('loadeddata',()=>v.currentTime=Math.max(0,v.duration-.05),{once:true});v.load();return}if(v.readyState)v.currentTime=0;if(seen)v.play().catch(e=>{if(e.name=="NotAllowedError")wait.add(v)})};
  vs.forEach((v,i)=>{v.addEventListener('timeupdate',()=>{if(i==cur&&v.duration)bs[i].style.setProperty('--p',v.currentTime/v.duration)});v.addEventListener('ended',()=>setTimeout(()=>{if(i==cur&&seen&&v.ended)show((i+1)%vs.length)},1500))});
- new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(cur<0)return;const v=vs[cur];if(still)return;seen?v.ended?show((cur+1)%vs.length):v.play().catch(()=>{}):v.pause()},{threshold:.25}).observe(vs[0].parentNode);show(0);return show}
+ new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(cur<0)return;const v=vs[cur];if(still)return;if(seen)put(v);seen?v.ended?show((cur+1)%vs.length):v.play().catch(()=>{}):v.pause()},{threshold:.25}).observe(vs[0].parentNode);show(0);return show}
 // eight services, eight real pieces of work
-{const li=$$('#fl li'),S=$$('#fs .sc'),fs=$('#fs'),fg=$('.fg'),mq=matchMedia('(max-width:1000px)'),D=[7,9,8,6.5,7.5,8.2,7,8];let cur=-1,seen=0,t=0,last=0,hold=0;
- li.forEach((l,i)=>{const a=document.createElement('a');a.className='btn k fgo';a.href='#talk';a.textContent='Fix this first';a.onclick=()=>{const m=$('#m');if(!m.value.trim()){m.value='Please fix this first: '+$('button',l).textContent+'. ';m.dispatchEvent(new Event('input'))}};l.append(a)});
+{const li=$$('#fl li'),S=$$('#fs .sc'),fs=$('#fs'),fg=$('.fg'),mq=matchMedia('(max-width:1000px)'),D=[7,11,9.5,8,7.5,8.2,8.5,8];let cur=-1,seen=0,t=0,last=0,hold=0;
+ li.forEach((l,i)=>{const a=document.createElement('a');a.className='btn k fgo';a.href='#talk';a.textContent='Fix This First';a.onclick=()=>{const m=$('#m');if(!m.value.trim()){m.value='Please fix this first: '+$('button',l).textContent+'. ';m.dispatchEvent(new Event('input'))}};l.append(a)});
  const off=i=>{S[i].classList.remove('on');$$('video',S[i]).forEach(v=>v.pause())},
  show=(i,u)=>{if(u)hold=1;if(i!=cur&&cur>=0)off(cur);cur=i;t=0;li.forEach((l,k)=>{l.classList.toggle('on',k==i);l.style.setProperty('--p',0);$('button',l).setAttribute('aria-expanded',k==i)});if(i<0){fs.hidden=true;return}
   if(mq.matches){fs.hidden=false;if(fs.parentNode!=li[i])$('.fgo',li[i]).before(fs)}
@@ -71,10 +71,15 @@ dispatchEvent(new Event('scroll'));
 // the movie: quiet until you ask for sound
 {const w=$('#mv'),v=$('video',w),b=$('#mvb'),mq=matchMedia('(max-width:760px) and (max-aspect-ratio:1/1)');let snd=0,ok=0,alt=0;const set=()=>{const p=mq.matches?'movie-p':'movie',t=v.currentTime||0,was=ok&&!v.paused;v.poster='i/'+p+'.webp';if(ok){v.src=(hv&&!alt?'h/':'i/')+p+'.mp4';if(t)v.addEventListener('loadedmetadata',()=>v.currentTime=t,{once:true});if(was)v.play().catch(()=>ui())}};
  set();mq.addEventListener('change',set);new IntersectionObserver(([e],o)=>{if(e.isIntersecting&&!ok){ok=1;set();o.disconnect()}},{root:document,rootMargin:'600px 0px'}).observe(w);
- v.addEventListener('error',()=>{if(!alt&&v.src){alt=1;set();if(!still)v.play().catch(()=>{})}});const ui=()=>{w.classList.toggle('on',!!snd);w.classList.toggle('ps',v.paused);b.textContent=!snd?'Play with sound':v.ended?'Watch it again':v.paused?'Keep playing':'Pause'};
+ v.addEventListener('error',()=>{if(!alt&&v.src){alt=1;set();if(!still)v.play().catch(()=>{})}});const ui=()=>{w.classList.toggle('on',!!snd);w.classList.toggle('ps',v.paused);b.textContent=!snd?'Play With Sound':v.ended?'Watch It Again':v.paused?'Keep Playing':'Pause'};
  new IntersectionObserver(([e])=>{if(!e.isIntersecting)v.pause();else if(!still&&!snd)go(v)},{threshold:.3}).observe(w);
  b.onclick=w.onclick=()=>{if(!ok){ok=1;set()}if(!snd){snd=1;v.muted=false;v.loop=false;v.currentTime=0;v.play().catch(()=>{})}else if(v.paused){if(v.ended)v.currentTime=0;v.play().catch(()=>{})}else v.pause();ui()};['play','pause','ended'].forEach(k=>v.addEventListener(k,ui))}
 
+// after you hit send: one, two, three, four, by itself, round and round while you can see it
+{const L=$$('#nx4>li'),T=[5200,5200,5200,5200];let k=-1,tm,vis=new Set;if(still)L.forEach(l=>l.classList.add('go'));else{const next=()=>{clearTimeout(tm);if(!vis.size)return;let i=k;do i=(i+1)%4;while(!vis.has(i));L.forEach((l,n)=>l.classList.toggle('go',n==i));if(i==k){L[i].classList.remove('go');L[i].offsetWidth;L[i].classList.add('go')}k=i;tm=setTimeout(next,T[i])};
+ L.forEach((l,i)=>new IntersectionObserver(([e])=>{const had=vis.size;e.isIntersecting?vis.add(i):vis.delete(i);if(!vis.size){clearTimeout(tm);k=-1}else if(!had||(k>=0&&!vis.has(k)))next()},{threshold:.45}).observe(l))}}
+// little scenes run only while you can see them
+$$('.c1x,.c2x,.br').forEach(x=>new IntersectionObserver(([e])=>x.classList.toggle('go',e.isIntersecting),{threshold:.3}).observe(x));
 // projects menu
 (()=>{const h=document.getElementById('hd'),j=h&&h.querySelector('.nv-pj'),b=j&&j.querySelector('.nv-pb');if(!b)return;const wide=matchMedia('(min-width:901px)'),mouse=matchMedia('(hover:hover)');let w,at=0;
 const t=o=>{clearTimeout(w);if(o&&!h.classList.contains('nv-o'))at=Date.now();h.classList.toggle('nv-o',o);b.setAttribute('aria-expanded',o)};
