@@ -757,3 +757,5 @@ img.zm:active,video.zm:active{scale:.97}
 @media(min-width:901px){.mix .t{min-height:2.6em;display:flex;align-items:flex-end}
 }
 .hd .hn{text-wrap:wrap}
+@media(min-width:901px) and (max-width:1200px){.hd .hn{font-size:16px;padding:7px 12px;margin-top:4px;white-space:nowrap}
+}
