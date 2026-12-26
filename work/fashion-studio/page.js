@@ -1,3 +1,6 @@
 {const B=$$('.r button');B.forEach(b=>b.onclick=()=>B.forEach(x=>x.setAttribute('aria-pressed',x==b)))}
+{const B=$$('.tabs button'),go=reel($$('.st video'),B,null,i=>B.forEach((b,k)=>b.setAttribute('aria-pressed',k==i)));B.forEach((b,i)=>b.onclick=()=>go(i,1))}
+$$('.qs button').forEach(b=>b.onclick=()=>{const f=b.closest('fieldset');$$('button',f).forEach(x=>x.setAttribute('aria-pressed',x==b));$('.msg [data-a='+f.dataset.q+']').textContent=b.textContent;const ok=$$('.msg b').every(x=>x.textContent!='...');$('.msg').classList.toggle('ok',ok);$('.msg i').textContent=ok?'Ready to send':'One more'});
+{const L=$$('.tape li'),go=i=>L.forEach((l,k)=>{l.classList.toggle('on',k==i);$('button',l).setAttribute('aria-expanded',k==i)});L.forEach((l,i)=>$('button',l).onclick=()=>go(i));$$('.did a[data-t]').forEach(a=>a.addEventListener('click',()=>go(+a.dataset.t)))}
 // a phone saving its battery won't start films by itself: the first touch starts the ones on screen
 if(!still)for(const t of['touchend','click'])addEventListener(t,()=>$$('video[data-v]').forEach(v=>{const r=v.getBoundingClientRect();if(v.paused&&!v.ended&&r.width&&r.bottom>0&&r.top<innerHeight)v.play().catch(()=>0)}),{passive:true});
