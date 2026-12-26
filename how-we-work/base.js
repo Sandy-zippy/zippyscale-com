@@ -23,3 +23,14 @@ function reel(vs,bs,cs,go){let cur=-1,seen=0;const show=(i,user)=>{if(cur>=0&&cu
 new IntersectionObserver(([e])=>$('#ft').classList.toggle('ftgo',e.isIntersecting)).observe($('#ft'));
 // phone menu
 {const h=$('#hd'),b=$('.mb');if(b){const t=o=>{h.classList.toggle('o',o);b.setAttribute('aria-expanded',o);b.textContent=o?'Close':'Menu';document.documentElement.style.overflow=o?'hidden':''};b.onclick=()=>t(!h.classList.contains('o'));$$('nav a',h).forEach(a=>a.addEventListener('click',()=>t(false)));addEventListener('keydown',e=>{if(e.key=='Escape'&&h.classList.contains('o')){t(false);b.focus()}});matchMedia('(min-width:901px)').addEventListener('change',()=>t(false))}}
+// projects menu
+(()=>{const h=document.getElementById('hd'),j=h&&h.querySelector('.nv-pj'),b=j&&j.querySelector('.nv-pb');if(!b)return;const wide=matchMedia('(min-width:901px)'),mouse=matchMedia('(hover:hover)');let w,at=0;
+const t=o=>{clearTimeout(w);if(o&&!h.classList.contains('nv-o'))at=Date.now();h.classList.toggle('nv-o',o);b.setAttribute('aria-expanded',o)};
+b.addEventListener('click',()=>t(!h.classList.contains('nv-o')||Date.now()-at<400));
+j.addEventListener('pointerenter',e=>{if(wide.matches&&mouse.matches&&e.pointerType=='mouse'){clearTimeout(w);w=setTimeout(()=>t(true),90)}});
+j.addEventListener('pointerleave',e=>{if(e.pointerType=='mouse'){clearTimeout(w);w=setTimeout(()=>t(false),260)}});
+j.addEventListener('focusout',e=>{if(e.relatedTarget&&!j.contains(e.relatedTarget))t(false)});
+addEventListener('keydown',e=>{if(e.key=='Escape'&&h.classList.contains('nv-o')){t(false);b.focus()}});
+document.addEventListener('pointerdown',e=>{if(!h.contains(e.target))t(false)});
+let y=scrollY;addEventListener('scroll',()=>{if(h.classList.contains('nv-o')&&Math.abs(scrollY-y)>160)t(false);if(!h.classList.contains('nv-o'))y=scrollY},{passive:true});
+wide.addEventListener('change',()=>t(false));j.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>t(false)))})();

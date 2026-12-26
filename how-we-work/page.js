@@ -1,7 +1,7 @@
 // the board: slats turn from what they say to what they mean
-{const Q=[['Just a little off the top.','Last time went badly.'],['Do I need to book?','I’d rather not call.'],['How long is the wait?','I’m on my lunch break.'],['Same as last time.','Don’t make me explain it.']];
+{const Q=[['When does it finish?','My lease ends in May.'],['We’re just looking.','We’ve picked the bedroom.'],['How many have sold?','Is anyone else nervous?'],['We’ll talk it over.','One of us hates the kitchen.']];
 const bd=$('.bd'),sl=$('.sl'),bl=$('#bl');let n=0,k=0,deg=0,side=0,see=0,tm;
-const txt=(m,q)=>`<small>${m?'What they mean':'What they say'}</small>${m?Q[q][1]:'“'+Q[q][0]+'”'}`;
+const txt=(m,q)=>`<small>${m?'What They Mean':'What They Say'}</small>${m?Q[q][1]:'“'+Q[q][0]+'”'}`;
 const put=(f,m,q)=>$$(':scope>span',sl).forEach(s=>{const i=s.children[f];i.className=m?'m':'';i.firstChild.innerHTML='<span class="z">'+txt(m,q)+'</span>'});
 const build=()=>{n=innerWidth<641?7:innerWidth<1000?11:16;sl.style.setProperty('--n',n);sl.innerHTML=Array.from({length:n},(_,i)=>`<span style="--i:${i}"><i><em></em></i><i><em></em></i></span>`).join('');deg=0;side=0;put(0,k%2,k>>1)};
 const turn=()=>{k=(k+1)%(Q.length*2);side^=1;put(side,k%2,k>>1);deg+=180;$$(':scope>span',sl).forEach(s=>s.style.transform=`rotateY(${-deg}deg)`);bl.textContent=(k%2?'What they mean: ':'What they say: ')+Q[k>>1][k%2]};
@@ -32,22 +32,10 @@ ag.onclick=()=>{go=0;s.classList.remove('go');ag.hidden=true;t1.textContent=t2.t
 // switches: the first three stay on, the others flick straight back
 {const o=$$('.on i'),n=$$('.of i');let tm;new IntersectionObserver(([e])=>{clearInterval(tm);if(!e.isIntersecting){o.forEach(x=>x.classList.remove('x'));return}o.forEach((x,i)=>setTimeout(()=>x.classList.add('x'),200+i*220));if(still)return;let k=0;const g=()=>{const x=n[k++%3];x.classList.add('x');setTimeout(()=>x.classList.remove('x'),900)};setTimeout(g,1000);tm=setInterval(g,2300)},{threshold:.4}).observe($('.sw'))}
 // real work: each picture swings down like a shop sign
-if(!still)$$('.cd').forEach(c=>{c.classList.add('hg');new IntersectionObserver(([e],o)=>{if(e.isIntersecting){o.disconnect();c.classList.replace('hg','v')}},{threshold:.25}).observe(c)});
+if(!still)$$('.wc').forEach(c=>{c.classList.add('hg');new IntersectionObserver(([e],o)=>{if(e.isIntersecting){o.disconnect();c.classList.replace('hg','v')}},{threshold:.25}).observe(c)});
 // the ring: one fight, then the winner keeps bouncing. leave and come back for the rematch
 {const v=$('#ring video');new IntersectionObserver(([e])=>{if(!e.isIntersecting)v.currentTime=0}).observe(v)}
 // real searches, typed one after another
 {const q=$('#gq'),l=$('#gl'),S=['dental office contractors near me','clinic entrance design','dental clinic design layout','dental office renovation','dental office waiting area'];let n=0,on=0;
 const add=t=>{const e=document.createElement('li');e.textContent=t;l.prepend(e);while(l.children.length>4)l.lastChild.remove()};
 if(still)S.slice(1).forEach(add);else{const w=ms=>new Promise(r=>setTimeout(r,ms));const go=async()=>{for(;;){if(!on){await w(400);continue}const t=S[n++%S.length];for(let i=1;i<=t.length;i++){q.textContent=t.slice(0,i);await w(48)}await w(900);add(t);q.textContent='';await w(350)}};new IntersectionObserver(e=>on=e[0].isIntersecting).observe(q.parentNode);S.slice(2).forEach(add);go()}}
-
-// projects menu
-(()=>{const h=document.getElementById('hd'),j=h&&h.querySelector('.nv-pj'),b=j&&j.querySelector('.nv-pb');if(!b)return;const wide=matchMedia('(min-width:901px)'),mouse=matchMedia('(hover:hover)');let w,at=0;
-const t=o=>{clearTimeout(w);if(o&&!h.classList.contains('nv-o'))at=Date.now();h.classList.toggle('nv-o',o);b.setAttribute('aria-expanded',o)};
-b.addEventListener('click',()=>t(!h.classList.contains('nv-o')||Date.now()-at<400));
-j.addEventListener('pointerenter',e=>{if(wide.matches&&mouse.matches&&e.pointerType=='mouse'){clearTimeout(w);w=setTimeout(()=>t(true),90)}});
-j.addEventListener('pointerleave',e=>{if(e.pointerType=='mouse'){clearTimeout(w);w=setTimeout(()=>t(false),260)}});
-j.addEventListener('focusout',e=>{if(e.relatedTarget&&!j.contains(e.relatedTarget))t(false)});
-addEventListener('keydown',e=>{if(e.key=='Escape'&&h.classList.contains('nv-o')){t(false);b.focus()}});
-document.addEventListener('pointerdown',e=>{if(!h.contains(e.target))t(false)});
-let y=scrollY;addEventListener('scroll',()=>{if(h.classList.contains('nv-o')&&Math.abs(scrollY-y)>160)t(false);if(!h.classList.contains('nv-o'))y=scrollY},{passive:true});
-wide.addEventListener('change',()=>t(false));j.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>t(false)))})();
