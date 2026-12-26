@@ -29,7 +29,7 @@ function reel(vs,bs,cs,go){let cur=-1,seen=0;const show=(i,user)=>{const first=c
  vs.forEach((v,i)=>{v.addEventListener('timeupdate',()=>{if(i==cur&&v.duration)bs[i].style.setProperty('--p',v.currentTime/v.duration)});v.addEventListener('ended',()=>setTimeout(()=>{if(i==cur&&seen&&v.ended)show((i+1)%vs.length)},1500))});
  new IntersectionObserver(([e])=>{seen=e.isIntersecting;if(cur<0)return;const v=vs[cur];if(still)return;if(seen)put(v);seen?v.ended?show((cur+1)%vs.length):v.play().catch(()=>{}):v.pause()},{threshold:.25}).observe(vs[0].parentNode);show(0);return show}
 // eight services, eight real pieces of work
-{const li=$$('#fl li'),S=$$('#fs .sc'),fs=$('#fs'),fg=$('.fg'),mq=matchMedia('(max-width:1000px)'),D=[7,11,9.5,8,7.5,8.2,8.5,8];let cur=-1,seen=0,t=0,last=0,hold=0;
+{const li=$$('#fl li'),S=$$('#fs .sc'),fs=$('#fs'),fg=$('.fg'),mq=matchMedia('(max-width:1000px)'),D=[7,14.5,9.5,8,7.5,8.2,8.5,8];let cur=-1,seen=0,t=0,last=0,hold=0;
  li.forEach((l,i)=>{const a=document.createElement('a');a.className='btn k fgo';a.href='#talk';a.textContent='Fix This First';a.onclick=()=>{const m=$('#m');if(!m.value.trim()){m.value='Please fix this first: '+$('button',l).textContent+'. ';m.dispatchEvent(new Event('input'))}};l.append(a)});
  const off=i=>{S[i].classList.remove('on');$$('video',S[i]).forEach(v=>v.pause())},
  show=(i,u)=>{if(u)hold=1;if(i!=cur&&cur>=0)off(cur);cur=i;t=0;li.forEach((l,k)=>{l.classList.toggle('on',k==i);l.style.setProperty('--p',0);$('button',l).setAttribute('aria-expanded',k==i)});if(i<0){fs.hidden=true;return}
