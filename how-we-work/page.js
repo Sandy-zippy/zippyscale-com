@@ -24,7 +24,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]'),t
 const say=(x,y,b)=>{t1.textContent=x;t2.textContent=y;ag.hidden=!b;a.classList.remove('p');void a.offsetWidth;a.classList.add('p')};
 const loop=()=>{if(!go&&v.currentTime>=HOLD-.05)v.currentTime=0;if(see&&!v.paused)requestAnimationFrame(loop)};v.addEventListener('play',loop);
 new IntersectionObserver(([e])=>{see=e.isIntersecting;if(still)return;see?(go&&v.ended)||v.play().catch(()=>{}):v.pause()},{threshold:.2}).observe($('.fm',s));
-const R={a:['You’re not the only one.','That’s why we ask the customers.'],b:['Good eye.','We’d still ask. Your customers don’t always agree with us either.']};
+const R={a:['Lots of people pick that one.','That’s why we let your customers decide.'],b:['Good pick.','We’d still test it. Your customers decide.']};
 $$('.pk',s).forEach(b=>b.onclick=()=>{go=1;s.classList.add('go');if(s.getBoundingClientRect().top<30)s.scrollIntoView({behavior:still?'instant':'smooth'});t1.textContent='Let’s ask them.';t2.textContent='Here they come.';const end=()=>say(...R[b.dataset.p],1);v.onended=end;if(still){v.currentTime=v.duration-.05;end();return}v.currentTime=HOLD;v.play().catch(end)});
 ag.onclick=()=>{go=0;s.classList.remove('go');ag.hidden=true;t1.textContent=t2.textContent='';v.onended=null;v.currentTime=0;if(!still)v.play()}}
 // marble run: the step lights up as the ball gets there

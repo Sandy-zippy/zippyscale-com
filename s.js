@@ -42,7 +42,6 @@ function reel(vs,bs,cs,go){let cur=-1,seen=0;const show=(i,user)=>{const first=c
  li.forEach((l,i)=>$('button',l).onclick=()=>tap(l,i));
  mq.addEventListener('change',()=>{fs.hidden=false;if(!mq.matches)fg.append(fs);show(cur<0?0:cur)});show(0);
  new IntersectionObserver(([e])=>{if(e.isIntersecting==seen)return;seen=e.isIntersecting;if(still||cur<0)return;if(seen){show(cur);last=performance.now();requestAnimationFrame(tick)}else $$('video',S[cur]).forEach(v=>v.pause())},{threshold:.25}).observe(fs)}
-{const b=$$('.dt button'),sh=reel($$('.ds video'),b,$$('.dc p'));b.forEach((x,i)=>x.onclick=()=>sh(i,1))}
 // the letter unfolds as you reach it
 {const F=$$('.fo'),m=[0,1,1];const un=()=>{let y=0;F.forEach((f,i)=>{if(i){const t=F[0].offsetTop+f.offsetTop-F[0].offsetTop+$('#pp').getBoundingClientRect().top,p=still?0:Math.min(1,Math.max(0,(t-y-innerHeight*.5)/(innerHeight*.42)));m[i]=Math.min(m[i],p)}f.style.setProperty('--f',m[i]);f.style.setProperty('--y',y);y+=f.offsetHeight*(1-Math.cos(m[i]*86*Math.PI/180))})};addEventListener('scroll',un,{passive:true});addEventListener('resize',un);un()}
 // pick one
