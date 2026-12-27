@@ -42,7 +42,7 @@ $('#f').addEventListener('submit',e=>{e.preventDefault();const bad=(x,t)=>{st.te
  if(!F.n.value.trim())return bad(F.n,'Add your name so we know who to answer.');
  if(!/^\S+@\S+\.\S+$/.test(F.e.value.trim()))return bad(F.e,'Check your email address. It needs an @ and a dot.');
  if(!F.m.value.trim())return bad(F.m,'Tell us what you sell. One line is fine.');
- const f=e.currentTarget,to=f.dataset.to;$('.ok span').textContent=to?'We’ll read it, then go and be your customer.':'Well, almost. This is a preview, so nothing was sent.';if(!to){st.textContent='This is a preview, so nothing was sent. On the live site, this comes to us.';return mail()}
+ const f=e.currentTarget,to=f.dataset.to;$('.ok span').textContent=to?'We’ll read it, then write back.':'Well, almost. This is a preview, so nothing was sent.';if(!to){st.textContent='This is a preview, so nothing was sent. On the live site, this comes to us.';return mail()}
  if($('#hq').value){st.textContent='Sent.';return mail()}if(f.dataset.busy)return;f.dataset.busy=1;const b=$('.btn',f);b.disabled=true;st.textContent='Sending…';
  fetch(to,{method:'POST',body:JSON.stringify(lead(Object.fromEntries(new FormData(f))))}).then(r=>r.ok?r.json():0).then(r=>{if(!r||!r.ok)throw 0;st.textContent='Sent. We’ll read it and write back.';mail()}).catch(()=>{st.textContent='That didn’t go through. Your letter’s still here, so try once more.'}).finally(()=>{b.disabled=false;delete f.dataset.busy})});
 
