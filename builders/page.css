@@ -99,3 +99,5 @@ h2,.hd2 .lead{margin-inline:0}.strip{margin-inline:calc(var(--g)*-1);overflow:hi
 @media(max-width:959px){.ads4{grid-template-columns:1fr 1fr;row-gap:30px}}
 .ads4{display:flex;align-items:flex-end;flex-wrap:nowrap}.ads4 figure{flex:1 1 0}.ads4 figure:first-child,.ads4 figure:last-child{flex-grow:1.36}
 @media(max-width:959px){.ads4{flex-wrap:wrap;gap:26px 14px}.ads4 figure{flex:0 0 calc(43% - 7px)}.ads4 figure:first-child,.ads4 figure:last-child{flex:0 0 calc(57% - 7px)}}
+
+/* price panel, 28 Dec offer */.pric{font-size:clamp(88px,11.5vw,190px);line-height:.84;max-width:none}.num .pric{font-size:clamp(88px,11.5vw,190px);line-height:.84;font-weight:900}.pric span{display:block;font-size:clamp(28px,2.7vw,46px);line-height:1;margin-top:clamp(22px,2.4vw,38px)}.num h3{font-size:clamp(38px,3.7vw,66px);margin-bottom:14px}
