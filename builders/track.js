@@ -4,7 +4,7 @@
 (()=>{const PIXEL='',HOST='www.zippyscale.com';
 const id=window.ZS_TEST_PIXEL||PIXEL;
 if(!/^\d{10,20}$/.test(id)||(location.hostname!=HOST&&!window.ZS_TEST_PIXEL)||navigator.globalPrivacyControl)return;
-const steps={video_started:['trackCustom','VideoStarted'],video_halfway:['trackCustom','VideoHalfway'],video_finished:['trackCustom','VideoFinished'],form_started:['trackCustom','FormStarted'],form_sent:['track','Lead'],calendar_loaded:['trackCustom','CalendarSeen']},sent={};
+const steps={video_started:['trackCustom','VideoStarted'],video_halfway:['trackCustom','VideoHalfway'],video_finished:['trackCustom','VideoFinished'],form_started:['trackCustom','FormStarted'],form_sent:['track','Lead'],calendar_loaded:['trackCustom','CalendarSeen'],call_booked:['track','Schedule']},sent={};
 if(!window.fbq){const n=window.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};window._fbq=n;n.push=n;n.loaded=true;n.version='2.0';n.queue=[];
 const s=document.createElement('script');s.async=true;s.src='https://connect.facebook.net/en_US/fbevents.js';document.head.append(s)}
 fbq('set','autoConfig',false,id);fbq('init',id);fbq('track','PageView');
