@@ -30,7 +30,8 @@ $$('.fi input',f).forEach(x=>x.addEventListener('input',()=>{x.classList.remove(
 const check=()=>{if(!txt('#n'))return bad($('#n'),'Add your name so we know who to ask for.');if(!/^\S+@\S+\.\S+$/.test(txt('#e')))return bad($('#e'),'Check your email address. It needs an @ and a dot.');if(txt('#ph').replace(/\D/g,'').length<10)return bad($('#ph'),'Add a phone number with the area code.');return 1};
 const mob=()=>(d=>d.length==10?'+1'+d:'+'+d)(txt('#ph').replace(/\D/g,''));
 const lead=()=>{const q=new URLSearchParams(location.search),u=k=>q.get('utm_'+k)||'',k=val('fit'),z=val('stage'),w=val('start');return{fit:'yes',solo_or_team:'',transactions_12mo:'',city:'Home builder page: '+k,ad_budget:'',lead_sources:[],focus:`${k}, typical job ${z}, can start ${w}`,property_types:[k],reply_speed:'',name:txt('#n'),email:txt('#e'),mobile:txt('#ph'),brokerage:txt('#w'),website:txt('#w'),message:`Typical job ${z}. Can start: ${w}.${pick?' Call: '+pick.toISOString()+' ('+tz+').':''} Texts: ${$('#tx').checked?'yes':'no'}`,utm_source:u('source'),utm_medium:u('medium'),utm_campaign:[u('campaign'),u('content')].filter(Boolean).join(' / '),page_url:location.href,referrer:document.referrer,user_agent:''}};
-const done=(id,t)=>{if(gone)return;gone=1;try{sessionStorage.setItem('zs_booked',JSON.stringify({id:String(id||Date.now()),start:t?new Date(t).toISOString():'',tz,name:txt('#n').slice(0,120),site:txt('#w').slice(0,120),kind:val('fit')}))}catch(x){}location.assign('booked/')};
+// the thank-you page takes this page's place in the history, so Back can't bring up a form that would book them twice
+const done=(id,t)=>{if(gone)return;gone=1;try{sessionStorage.setItem('zs_booked',JSON.stringify({id:String(id||Date.now()),start:t?new Date(t).toISOString():'',tz,name:txt('#n').slice(0,120),site:txt('#w').slice(0,120),kind:val('fit')}))}catch(x){}location.replace(demo?'booked/index.html':'booked/')};
 const reserve=async()=>{const base={start:pick.toISOString(),eventTypeSlug:slug,username:user,attendee:{name:txt('#n'),email:txt('#e'),timeZone:tz,phoneNumber:mob(),language:'en'}},ex={...(txt('#w')&&{website:txt('#w')}),...($('#tx').checked&&{'text-ok':true})};
 const send=b=>fetch(API+'bookings',{method:'POST',headers:{'cal-api-version':'2024-08-13','content-type':'application/json'},body:JSON.stringify(b)}).then(async r=>({ok:r.ok,s:r.status,j:await r.json().catch(()=>({}))}));
 let r=await send({...base,bookingFieldsResponses:ex});const taken=x=>/not available|already|no longer|conflict|booked/i.test(JSON.stringify(x.j&&x.j.error||''));
@@ -38,7 +39,7 @@ let r=await send({...base,bookingFieldsResponses:ex});const taken=x=>/not availa
 if(!r.ok&&r.s==400&&!taken(r))r=await send({...base,bookingFieldsResponses:{attendeePhoneNumber:mob()}});
 if(r.ok){const d=r.j.data||{};return{id:d.uid,start:d.start||pick}};return taken(r)?'taken':0};
 f.addEventListener('submit',async e=>{e.preventDefault();if(at<3){if($('input:checked',fs[at]))go(at+1);return}if(at!=4||busy||!check())return;
-if(demo){st.textContent=`This is a preview, so nothing was booked. On the live page, ${txt('#n').split(/\s+/)[0]} is now booked for ${long(pick)}.`;return}
+if(demo)return done('preview-'+Date.now(),pick);
 if($('#hq').value)return;busy=1;const b=$('.btn',f),t=b.textContent;b.disabled=true;b.textContent='Booking…';
 const sent=fetch(f.dataset.to,{method:'POST',keepalive:true,body:JSON.stringify(lead())}).then(r=>r.ok?r.json():0).then(r=>{if(r&&r.ok)tell('form_sent')}).catch(()=>{});
 try{const r=await reserve();if(r=='taken'){free=null;pick='';go(3);st.textContent='Someone just took that time. Pick another one.'}else if(r){await Promise.race([sent,new Promise(x=>setTimeout(x,2500))]);done(r.id,r.start)}else embed()}catch(x){embed()}
