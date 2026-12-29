@@ -32,3 +32,13 @@ r.addEventListener('input',()=>{hand=1;draw()});r.addEventListener('pointerdown'
 new IntersectionObserver(([e],o)=>{if(!e.isIntersecting||on)return;on=1;o.disconnect();if(still){r.value=N-1;draw();return}const t0=performance.now()+500,f=t=>{if(hand)return;const p=Math.min(1,Math.max(0,(t-t0)/3600));r.value=Math.round((N-1)*p);draw();if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.5}).observe(c);
 let d=null;c.addEventListener('pointerdown',e=>{d=[e.clientX,+r.value];hand=1;c.setPointerCapture(e.pointerId)});c.addEventListener('pointermove',e=>{if(d){r.value=d[1]+(e.clientX-d[0])/c.clientWidth*N*1.2;draw()}});['pointerup','pointercancel'].forEach(k=>c.addEventListener(k,()=>d=null))}
 {const L=$$('.dz li');if(L.length){const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)L.forEach(l=>l.classList.toggle('on',l===e.target.parentNode))}),{rootMargin:'-49% 0px -49% 0px'});L.forEach(l=>o.observe(l.lastElementChild))}}
+// scenes start when you reach them
+$$('.qs,.ch,.yr2,.v3,.tr').forEach(x=>{const w=x.matches('.v3')?x.parentNode:x;if(still)return;w.classList.add('wait5');new IntersectionObserver(([e],o)=>{if(e.isIntersecting){w.classList.remove('wait5');o.disconnect()}},{threshold:.35}).observe(x)});
+{const w=$('.wall');if(w)new IntersectionObserver(([e])=>w.classList.toggle('in',e.isIntersecting)).observe(w)}
+
+// the sales video: a silent moving cover, then the film with sound when they press play
+{const box=$('#film'),go=()=>{const old=$('video',box),v=document.createElement('video');v.className='full';v.src='i/film.mp4';v.poster='i/film.jpg';v.controls=true;v.playsInline=true;v.setAttribute('aria-label','The sales video, with sound and captions');
+old.pause();old.remove();$('.pl',box)?.remove();$('.vend',box)?.remove();box.prepend(v);v.play().catch(()=>{});v.focus({preventScroll:true});tell('video_started');
+v.addEventListener('ended',()=>{tell('video_finished');if(document.fullscreenElement)document.exitFullscreen();const e=document.createElement('div');e.className='vend';e.innerHTML='<a class="btn" href="#start">Book A Free Call</a><button type="button">Watch Again</button>';box.append(e);$('button',e).addEventListener('click',go)});
+const r=box.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)box.scrollIntoView({behavior:still?'auto':'smooth',block:'center'})};
+$('.pl',box).addEventListener('click',go);$('.wt').addEventListener('click',go)}
