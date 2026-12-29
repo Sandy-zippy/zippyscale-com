@@ -1,6 +1,6 @@
-// The page after a booking. The landing page leaves the booking in sessionStorage as zs_booked: {id, start, name, site}. Every value is optional; the page reads well without any of them.
+// The page after a booking. The landing page leaves the booking in sessionStorage as zs_booked: {id, start, name, site, tz}. Every value is optional; the page reads well without any of them.
 const tell=n=>(window.dataLayer=window.dataLayer||[]).push({event:n});
-// say when the call is, in the visitor's own time zone, and count each booking once
+// say when the call is, in the builder's own time zone (the one picked in the calendar, or else their device's), and count each booking once
 {let b=null;try{b=JSON.parse(sessionStorage.getItem('zs_booked'))}catch(e){}
 if(b&&typeof b=='object'){
 const d=typeof b.start=='string'&&b.start?new Date(b.start):null,w=$('#when');
@@ -10,8 +10,9 @@ if(n){const h=$('h1'),x=document.createElement('span'),t=document.createElement(
 // their own website in "We Look At Your Work First"; a social profile or a typo keeps the normal words
 const u=typeof b.site=='string'?b.site.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[\/?#]/)[0]:'',sw=$('#site');
 if(sw&&u.length<41&&/^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(u)&&!/(^|\.)(facebook|instagram|linkedin|houzz|google|yelp|tiktok|youtube|x|twitter|fb)\.[a-z.]+$/.test(u))sw.textContent=u;
-if(d&&!isNaN(d)){const day=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}),at=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZoneName:'short'});
-w.textContent='We’ll talk on '+day+' at '+at+'.';w.hidden=false}
+if(d&&!isNaN(d)){let z={};if(typeof b.tz=='string'&&b.tz)try{new Intl.DateTimeFormat('en-US',{timeZone:b.tz});z={timeZone:b.tz}}catch(e){}
+const day=d.toLocaleDateString('en-US',{...z,weekday:'long',month:'long',day:'numeric'}),at=d.toLocaleTimeString('en-US',{...z,hour:'numeric',minute:'2-digit'});
+w.textContent='We’ll talk on '+day+' at '+at+' your time.';w.hidden=false}
 if(b.id){const id=String(b.id);let seen=null;try{seen=localStorage.getItem('zs_booked_counted')}catch(e){}
 if(seen!==id){tell('call_booked');try{localStorage.setItem('zs_booked_counted',id)}catch(e){}}}}}
 // the one-minute video: a still picture until someone presses play
