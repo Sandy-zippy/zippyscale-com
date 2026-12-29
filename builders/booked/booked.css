@@ -40,3 +40,4 @@
 @media(min-width:600px) and (max-width:959px){.hero.hx:not(.on) .vsl{aspect-ratio:16/10}}
 .hx .pl span{width:clamp(60px,6.4vw,124px);box-shadow:0 0 0 clamp(6px,.6vw,11px) rgba(240,238,233,.92),0 24px 50px rgba(10,10,10,.45)}
 .hx.on .act{display:none}
+.wt2 i{background:var(--lime)}.wt2 svg{fill:var(--jet)}
