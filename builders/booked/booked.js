@@ -1,12 +1,17 @@
-// The page after a booking. The landing page leaves the booking in sessionStorage as zs_booked: {id, start, name}.
+// The page after a booking. The landing page leaves the booking in sessionStorage as zs_booked: {id, start, name, site}. Every value is optional; the page reads well without any of them.
 const tell=n=>(window.dataLayer=window.dataLayer||[]).push({event:n});
 // say when the call is, in the visitor's own time zone, and count each booking once
 {let b=null;try{b=JSON.parse(sessionStorage.getItem('zs_booked'))}catch(e){}
 if(b&&typeof b=='object'){
 const d=typeof b.start=='string'&&b.start?new Date(b.start):null,w=$('#when');
-if(d&&!isNaN(d)){const n=typeof b.name=='string'?b.name.trim().split(/\s+/)[0].slice(0,24):'';
-const day=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}),at=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZoneName:'short'});
-w.textContent=(n?n+', we’ll':'We’ll')+' talk on '+day+' at '+at+'.';w.hidden=false}
+// their first name opens the headline; anything that doesn't look like a name is left out
+let n=typeof b.name=='string'?b.name.trim().split(/\s+/)[0]:'';if(!/^\p{L}[\p{L}\p{M}'’-]{1,15}$/u.test(n))n='';if(n&&n==n.toLowerCase())n=n[0].toUpperCase()+n.slice(1);
+if(n){const h=$('h1'),x=document.createElement('span'),t=document.createElement('b');x.className='w nm';t.textContent=n+',';x.append(t);h.prepend(x,' ')}
+// their own website in "We Look At Your Work First"; a social profile or a typo keeps the normal words
+const u=typeof b.site=='string'?b.site.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[\/?#]/)[0]:'',sw=$('#site');
+if(sw&&u.length<41&&/^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(u)&&!/(^|\.)(facebook|instagram|linkedin|houzz|google|yelp|tiktok|youtube|x|twitter|fb)\.[a-z.]+$/.test(u))sw.textContent=u;
+if(d&&!isNaN(d)){const day=d.toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'}),at=d.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZoneName:'short'});
+w.textContent='We’ll talk on '+day+' at '+at+'.';w.hidden=false}
 if(b.id){const id=String(b.id);let seen=null;try{seen=localStorage.getItem('zs_booked_counted')}catch(e){}
 if(seen!==id){tell('call_booked');try{localStorage.setItem('zs_booked_counted',id)}catch(e){}}}}}
 // the one-minute video: a still picture until someone presses play

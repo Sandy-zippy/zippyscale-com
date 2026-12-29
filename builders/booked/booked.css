@@ -29,3 +29,5 @@
 /* lime buttons, the same as the landing page */
 .hx .btn.wt,.cardi em{background:var(--lime);color:var(--jet)}
 @media(max-width:959px){.hx .vsl .pl span{transform:translateY(22%) scale(.86)}}
+#site{overflow-wrap:anywhere}
+h1 .nm:is(*,#_){display:block;padding-bottom:.12em;margin-bottom:.04em}
