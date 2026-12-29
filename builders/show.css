@@ -63,7 +63,7 @@ footer .street{aspect-ratio:2000/768;object-fit:cover;object-position:100% 50%}
 .live .br2{right:-6%;top:9%;width:92%}.live .ph{height:60%;left:6%;bottom:5%}
 .ref5 .ch{gap:16px}.ref5 .ch p[class^=b]{font-size:clamp(16px,1.35vw,20px)}
 /* the front door fills the last screen, with the words on its siding */
-footer{background:#7D1C1B;padding-top:0;gap:0}footer .up{display:none}footer .street{grid-area:1/1;height:clamp(560px,46vw,860px);aspect-ratio:auto;margin-top:0}footer .fb{grid-area:1/1;align-self:center;padding-right:34%}footer .ft{font-size:clamp(60px,8.4vw,164px);text-shadow:0 3px 24px #3a0808cc}
+footer{background:#85CED1;color:var(--jet);padding-top:0;gap:0}footer .up{display:none}footer .street{grid-area:1/1;height:clamp(560px,46vw,860px);aspect-ratio:auto;margin-top:0}footer .fb{grid-area:1/1;align-self:center;padding-right:34%}footer .ft{font-size:clamp(60px,8.4vw,164px)}
 @media(max-width:900px){.wl2{grid-template-columns:1fr}.wl2 video{aspect-ratio:1/1}.prf5 .g2{grid-template-columns:1fr}.prf5 .g2 .a,.prf5 .g2 .b{grid-column:1/-1}.prf5 .g2 .b{aspect-ratio:1/1}.prf5 .g2 .b video{position:static}
 .qs strong{font-size:10.6vw}.qs .q0{transform:rotate(-3deg)}.qs .q2{transform:rotate(3deg)}.x1 .ph{height:auto;width:86%;aspect-ratio:390/620}.d3 .sc>.ph{height:104%}.ref5 .ch{padding-top:70px}
 footer .street{grid-area:2/1;height:108vw}footer .fb{padding:46px 0 10px}footer .ft{font-size:15vw}}
