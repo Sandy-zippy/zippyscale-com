@@ -8,7 +8,7 @@ const go=(n,foc)=>{if(n==1&&!at)tell('form_started');at=n;fs.forEach((x,k)=>x.hi
 fs.forEach((x,k)=>k<2&&$$('label',x).forEach(l=>l.addEventListener('click',()=>setTimeout(()=>{if(at==k&&$('input',l).checked)go(k+1,1)},180))));
 $$('input[type=radio]',f).forEach(r=>r.addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();if(!r.checked)r.checked=true;go(at+1,1)}}));
 bk.addEventListener('click',()=>go(at-1,1));
-const lead=d=>{const q=new URLSearchParams(location.search),u=k=>q.get('utm_'+k)||'';return{fit:'yes',solo_or_team:'',transactions_12mo:'',city:'Home builder page: '+d.fit,ad_budget:'',lead_sources:[],focus:d.fit+', typical job '+d.stage,property_types:[d.fit],reply_speed:'',name:d.name,email:d.email,mobile:d.mobile,brokerage:d.website,website:d.website,message:'Typical job '+d.stage,utm_source:u('source'),utm_medium:u('medium'),utm_campaign:u('campaign'),page_url:location.href,referrer:document.referrer,user_agent:''}};
+const lead=d=>{const q=new URLSearchParams(location.search),u=k=>q.get('utm_'+k)||'';return{fit:'yes',solo_or_team:'',transactions_12mo:'',city:'Home builder page: '+d.fit,ad_budget:'',lead_sources:[],focus:d.fit+', typical job '+d.stage,property_types:[d.fit],reply_speed:'',name:d.name,email:d.email,mobile:d.mobile,brokerage:d.website,website:d.website,message:'Typical job '+d.stage,utm_source:u('source'),utm_medium:u('medium'),utm_campaign:[u('campaign'),u('content')].filter(Boolean).join(' / '),page_url:location.href,referrer:document.referrer,user_agent:''}};
 const book=()=>$('#cal').scrollIntoView({behavior:still?'auto':'smooth'});
 const bad=(x,t)=>{st.textContent=t;x.classList.add('bad');x.setAttribute('aria-invalid','true');x.focus()};
 $$('.fi input',f).forEach(x=>x.addEventListener('input',()=>{x.classList.remove('bad');x.removeAttribute('aria-invalid');st.textContent=''}));
@@ -39,6 +39,7 @@ $$('.qs,.ch,.yr2,.v3,.tr').forEach(x=>{const w=x.matches('.v3')?x.parentNode:x;i
 // the sales video: a silent moving cover, then the film with sound when they press play
 {const box=$('#film'),go=()=>{const old=$('video',box),v=document.createElement('video');v.className='full';v.src='i/film.mp4';v.poster='i/film.jpg';v.controls=true;v.playsInline=true;v.setAttribute('aria-label','The sales video, with sound and captions');
 old.pause();old.remove();$('.pl',box)?.remove();$('.vend',box)?.remove();box.prepend(v);v.play().catch(()=>{});v.focus({preventScroll:true});tell('video_started');
+let half;v.addEventListener('timeupdate',()=>{if(!half&&v.duration&&v.currentTime>v.duration/2){half=1;tell('video_halfway')}});
 v.addEventListener('ended',()=>{tell('video_finished');if(document.fullscreenElement)document.exitFullscreen();const e=document.createElement('div');e.className='vend';e.innerHTML='<a class="btn" href="#start">Book A Free Call</a><button type="button">Watch Again</button>';box.append(e);$('button',e).addEventListener('click',go)});
 const r=box.getBoundingClientRect();if(r.top<0||r.bottom>innerHeight)box.scrollIntoView({behavior:still?'auto':'smooth',block:'center'})};
 $('.pl',box).addEventListener('click',go);$('.wt').addEventListener('click',go)}
