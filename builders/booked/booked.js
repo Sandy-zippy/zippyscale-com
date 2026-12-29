@@ -6,7 +6,7 @@ if(b&&typeof b=='object'){
 const d=typeof b.start=='string'&&b.start?new Date(b.start):null,w=$('#when');
 // their first name opens the headline; anything that doesn't look like a name is left out
 let n=typeof b.name=='string'?b.name.trim().split(/\s+/)[0]:'';if(!/^\p{L}[\p{L}\p{M}'’-]{1,15}$/u.test(n))n='';if(n&&n==n.toLowerCase())n=n[0].toUpperCase()+n.slice(1);
-if(n){const h=$('h1'),x=document.createElement('span'),t=document.createElement('b');x.className='w nm';t.textContent=n+',';x.append(t);h.prepend(x,' ')}
+if(n){const h=$('h1'),x=document.createElement('span'),t=document.createElement('b');x.className='w';t.textContent=n+',';x.append(t);h.prepend(x,' ')}
 // their own website in "We Look At Your Work First"; a social profile or a typo keeps the normal words
 const u=typeof b.site=='string'?b.site.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/^www\./,'').split(/[\/?#]/)[0]:'',sw=$('#site');
 if(sw&&u.length<41&&/^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(u)&&!/(^|\.)(facebook|instagram|linkedin|houzz|google|yelp|tiktok|youtube|x|twitter|fb)\.[a-z.]+$/.test(u))sw.textContent=u;
@@ -17,7 +17,7 @@ if(b.id){const id=String(b.id);let seen=null;try{seen=localStorage.getItem('zs_b
 if(seen!==id){tell('call_booked');try{localStorage.setItem('zs_booked_counted',id)}catch(e){}}}}}
 // the one-minute video: a still picture until someone presses play
 {const box=$('#film'),go=()=>{const old=$('video',box);if(old&&!old.ended){old.play().catch(()=>{});return see()}
-box.replaceChildren();const v=document.createElement('video');v.className='full';v.src='i/booked.mp4';v.poster='i/booked.jpg';v.controls=true;v.playsInline=true;v.setAttribute('aria-label','The one-minute video, with sound and captions');
+box.replaceChildren();$('#hero').classList.add('on');const v=document.createElement('video');v.className='full';v.src='i/booked.mp4';v.poster='i/booked.jpg';v.controls=true;v.playsInline=true;v.setAttribute('aria-label','The one-minute video, with sound and captions');
 box.append(v);v.play().catch(()=>{});v.focus({preventScroll:true});tell('booked_video_started');
 let half;v.addEventListener('timeupdate',()=>{if(!half&&v.duration&&v.currentTime>v.duration/2){half=1;tell('booked_video_halfway')}});
 v.addEventListener('ended',()=>{tell('booked_video_finished');if(document.fullscreenElement)document.exitFullscreen()});see()};
