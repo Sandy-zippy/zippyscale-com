@@ -17,6 +17,7 @@ body :is(.lead,.prm):is(*,#_){max-width:36em!important;text-wrap:balance}
 footer .ft{color:var(--jet)}
 body h2+.lead:is(*,#_){margin-top:clamp(16px,1.5vw,28px)!important}
 .prm{font-weight:700}.hm5 .lead,.of5e p{font-weight:500}
-@media(max-width:599px){body :is(.yr2 b,.qs li>b):is(*,#_){font-size:var(--btn)!important}body .cal2 b:is(*,#_){font-size:17px!important}.ref5 .ch{gap:8px!important;padding-top:58px!important}.ref5 .ch p{padding:8px 11px}.yn b{padding-inline:4px}}
+@media(max-width:599px){body :is(.yr2 b,.qs li>b):is(*,#_){font-size:var(--btn)!important}body .tr .cal2 b:is(*,#_){font-size:17px!important}.tr .cal2{padding-inline:4px}.ref5 .ch{gap:8px!important;padding-top:58px!important}.ref5 .ch p{padding:8px 11px}.yn b{padding-inline:4px}}
 @media(min-width:600px) and (max-width:959px){body .yr2 b:is(*,#_){font-size:var(--btn)!important}}
 .plan .hd2,.plan .scrub{max-width:none}
+@media(min-width:600px) and (max-width:1100px){body .tr .cal2 b:is(*,#_){font-size:var(--btn)!important}}
