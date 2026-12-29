@@ -15,7 +15,7 @@ $$('.fi input',f).forEach(x=>x.addEventListener('input',()=>{x.classList.remove(
 f.addEventListener('submit',e=>{e.preventDefault();if(at<2){if($('input:checked',fs[at]))go(at+1,1);return}
 if(!$('#n').value.trim())return bad($('#n'),'Add your name so we know who to ask for.');if(!/^\S+@\S+\.\S+$/.test($('#e').value.trim()))return bad($('#e'),'Check your email address. It needs an @ and a dot.');if($('#ph').value.replace(/\D/g,'').length<10)return bad($('#ph'),'Add a phone number with the area code.');
 const done=t=>{fs[2].hidden=true;bk.hidden=true;$('.pg').textContent='Done';st.textContent=t;book()},to=f.dataset.to;if(!to)return done('This is a preview, so nothing was sent. Pick a time below.');if($('#hq').value)return done('Got it. Now pick a time below.');if(f.dataset.busy)return;f.dataset.busy=1;const b=$('.btn',f);b.disabled=true;st.textContent='Sending…';
-fetch(to,{method:'POST',body:JSON.stringify(lead(Object.fromEntries(new FormData(f))))}).then(r=>r.ok?r.json():0).then(r=>{if(!r||!r.ok)throw 0;tell('form_sent');dispatchEvent(new CustomEvent('lead',{detail:{name:$('#n').value.trim(),email:$('#e').value.trim()}}));done('Got it. Now pick a time below.')}).catch(()=>{st.textContent='That didn’t go through. Your answers are still here, so try once more.'}).finally(()=>{b.disabled=false;delete f.dataset.busy})})}
+fetch(to,{method:'POST',body:JSON.stringify(lead(Object.fromEntries(new FormData(f))))}).then(r=>r.ok?r.json():0).then(r=>{if(!r||!r.ok)throw 0;tell('form_sent');dispatchEvent(new CustomEvent('lead',{detail:{name:$('#n').value.trim(),email:$('#e').value.trim(),attendeePhoneNumber:(d=>d.length==10?'+1'+d:'+'+d)($('#ph').value.replace(/\D/g,''))}}));done('Got it. Now pick a time below.')}).catch(()=>{st.textContent='That didn’t go through. Your answers are still here, so try once more.'}).finally(()=>{b.disabled=false;delete f.dataset.busy})})}
 // low power mode refuses autoplay: start what is on screen at the first touch
 addEventListener('touchend',()=>{if(!still)$$('video').forEach(v=>{const r=v.getBoundingClientRect();if(v.paused&&r.width&&r.bottom>0&&r.top<innerHeight)v.play().catch(()=>{})})},{once:true,passive:true});
 
@@ -33,7 +33,7 @@ if(!window.Cal){
 Cal('init',NS,{origin:'https://app.cal.com'});Cal.ns[NS]('ui',{theme:'light',layout:'month_view',hideEventTypeDetails:true,cssVarsPerTheme:{light:{'cal-brand':'#0A0A0A'}}});['bookingSuccessfulV2','bookingSuccessful'].forEach(a=>Cal.ns[NS]('on',{action:a,callback:booked}))}
 const t=document.createElement('div');t.id='calin';b.replaceChildren(t);Cal.ns[NS]('inline',{elementOrSelector:'#calin',calLink:cc,config:{layout:'month_view',theme:'light',...who}})};
 if(c||cc)new IntersectionObserver(([e],o)=>{if(!e.isIntersecting)return;o.disconnect();near=1;tell('calendar_loaded');show()},{rootMargin:'900px 0px'}).observe(b);
-// once the form is sent, the calendar already knows their name and email
+// once the form is sent, the calendar already knows their name, email and mobile
 addEventListener('lead',e=>{who=e.detail;if(near&&cc)show()})}
 
 // drag to build: a floor plan becomes a home
