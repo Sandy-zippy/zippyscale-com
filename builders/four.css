@@ -40,6 +40,11 @@ main>section:not(.rep5) .hd2{max-width:none;text-align:center;display:grid;justi
 /* the twin */
 .twn figure{max-width:1500px;margin:0 auto}.twn video{width:100%;height:auto;border-radius:14px}.twn .tl2{display:none}.twn figcaption{text-align:center;margin-top:12px;max-width:none}
 @media(max-width:699px){.twn .tl1{display:none}.twn .tl2{display:block}.twn figure{margin-inline:-12px}}
+/* the twin with sound: opens on a tap */
+.tlk{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px 22px;margin-top:14px}.tlk figcaption:is(*,#_){margin:0}
+#hear,#twd button{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border:0;border-radius:10px;background:var(--paper);color:var(--jet);font:900 26px/1 "Fira Sans Extra Condensed",Impact;text-transform:uppercase;cursor:pointer;transition:transform .15s,background .15s}#hear:active,#twd button:active{transform:scale(.97)}#hear:focus-visible,#twd button:focus-visible{outline:3px solid var(--jet);outline-offset:3px}@media(hover:hover){#hear:hover{background:#fff}}
+#twd{margin:auto;padding:12px;border:0;border-radius:18px;background:var(--paper);color:var(--jet);width:min(calc(100vw - 24px),calc((100svh - 130px)*9/16 + 24px));max-width:none;max-height:none;overflow:hidden}#twd::backdrop{background:#0A0A0AD9}#twd[open]{animation:msg .3s var(--e)}#twd video{display:block;width:100%;height:auto;aspect-ratio:9/16;border-radius:10px;background:var(--aqua)}#twd form{background:none;padding:0;min-height:0;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}#twd p{margin:0;font-size:17px;line-height:1.25;font-weight:600;max-width:none}#twd button{flex:none;padding:0 18px;background:var(--aqua)}
+@media(prefers-reduced-motion:reduce){#twd[open]{animation:none}}
 /* booking: one card, five steps */
 .bok{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.180fr);gap:clamp(24px,4.500vw,84px);align-items:start}.bok .lead{margin-top:18px}
 #say{margin-top:clamp(20px,2.4vw,40px);border-radius:14px;overflow:hidden;background:var(--paper);animation:msg .45s var(--e)}#say img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}#say figcaption{padding:16px 20px 18px;font-weight:600;max-width:none}
